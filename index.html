@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Traces Trouble — 30 Years of Gender &amp; Diversity in Design @KISD</title>
+<meta name="description" content="Interactive circular timeline: 172 events on gender &amp; diversity in design, 1995-2025, mirrored by 507 KISD thesis projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#2E1547;font-family:'Barlow',system-ui,sans-serif}
+  .poster{max-width:1500px;margin:0 auto;padding:10px 10px 300px} /* bottom padding: page scrolls past the circle so pinned cards never hide the last rows */
+  .poster svg{display:block;width:100%;height:auto}
+  #tip a{color:#8ADAD0;font-weight:600;text-decoration:none}
+  #tip a:hover{text-decoration:underline}
+  #tip .close{position:absolute;top:4px;right:8px;cursor:pointer;opacity:.6;font-size:14px}
+  #tip .close:hover{opacity:1}
+</style>
+</head>
+<body>
+<div class="poster">
+  <div id="upper"></div>
+  <div id="lower"></div>
+</div>
+<script>
+const events = [{"year":1995,"title":"Establishment of First 'Gender in Design' Professorship","category":"Academia","month":9,"desc":"The KISD, then »Kölner Modell«, establishes the world's first professorship in »Gender in Design« under the title »Gender Relations and Qualitative Design Research« and appoints Dr. Uta Brandes as professor.","link":""},{"year":1995,"title":"Women's Advancement Statistics Regulation (FFStatV)","category":"Germany","month":5,"desc":"The Women's Advancement Statistics Regulation (FFStatV) is a federal regulation that specifies which data must be collected and reported to monitor gender equality in federal public service institutions. It provides the basis for tracking ongoing progress in gender equality within the federal …","link":"https://www.uni-bielefeld.de/uni/profil/gleichstellung/nachgelesen/geschichte/"},{"year":1995,"title":"UN Fourth World Conference on Women","category":"International","month":9,"desc":"The United Nations Fourth World Conference on Women.","link":"https://dgvn.de/meldung/die-vierte-weltfrauenkonferenz-25-jahre-danach"},{"year":1995,"title":"EC Council Resolution on Media Portrayal","category":"International","month":10,"desc":"EC Council Resolution on 'The portrayal of women and men in advertising and the media'. Promoting equality: The resolution aimed to promote equality between men and women by highlighting the negative effects of stereotypical portrayals.","link":"https://www.uni-bielefeld.de/uni/profil/gleichstellung/nachgelesen/geschichte/"},{"year":1995,"title":"Revision of Paragraph 218 (Abortion Law in Germany)","category":"Germany","month":6,"desc":"1995 was a pivotal year for Paragraph 218 of the German Criminal Code, which criminalizes abortion. On June 29, 1995, the German Bundestag passes a revised version of the law introducing the so-called counselling solution. According to this compromise, abortions remain illegal in principle but are …","link":"https://www.bundesstiftung-helmut-kohl.de/aktuelles/schlaglichter/detail/vor-30-jahren-neufassung-des-paragrafen-218-stgb"},{"year":1996,"title":"Legal Entitlement to Nursery Places","category":"Germany","month":1,"desc":"In 1996, the legal entitlement to a nursery place for children from the age of three is established in Germany. The regulation aimed to support early childhood education and improve the compatibility of family and professional life.","link":""},{"year":1996,"title":"Marlies Krämer Passport Lawsuit Victory","category":"Germany","month":11,"desc":"Marlies Krämer wins a legal case demanding the use of the feminine form »Inhaberin« in her passport, sparking nationwide debate about gendered language and representation in official documents.","link":""},{"year":1996,"title":"Kirkham's Gender & Everyday Design Exploration","category":"Academia","month":5,"desc":"Kirkham explores how everyday items are designed and perceived as appropriate for either men or women, using perspectives from design history, feminist analysis, and cultural studies to examine the societal implications of these gender associations.","link":""},{"year":1996,"title":"Spice Girls Popularize 'Girl Power'","category":"Music","month":7,"desc":"The »Spice Girls« popularize the term Girl Power. With a mix of pop, fashion, and empowerment, feminism is staged for the first time as mass-friendly in pop culture.","link":""},{"year":1996,"title":"Olympic Charter Amendment & Women's Football Debut","category":"Sports","month":7,"desc":"Olympic Charter amended to explicitly commit the IOC to advancing women in sport; women's football debuts at the Atlanta Olympics.","link":""},{"year":1997,"title":"Signing of the Treaty of Amsterdam","category":"International","month":6,"desc":"Signing of the Treaty of Amsterdam on October 2, 1997. Gender mainstreaming becomes an official EU objective: Germany must take gender issues into account in all political decisions.","link":"https://www.fes.de/wissen/gender-glossar/gender-mainstreaming"},{"year":1997,"title":"Criminalization of Rape Within Marriage","category":"Germany","month":5,"desc":"Rape within marriage becomes a criminal offence. In 1997, Germany abolished the legal exemption that had previously excluded marital rape from prosecution. Since then, sexual violence within marriage has been punishable under the same laws as non marital rape.","link":""},{"year":1997,"title":"Launch of Germany's First Interdisciplinary Gender Studies Master's","category":"Academia","month":10,"desc":"Germany's first interdisciplinary master's program in Gender Studies is launched at Humboldt University in Berlin on October 21 for the 1997/1998 winter semester.","link":"https://frauenmediaturm.de/neue-frauenbewegung/forschung-wissenschaft/"},{"year":1997,"title":"Foundation of the Cornelia Goethe Center (CGC)","category":"Academia","month":6,"desc":"The Cornelia Goethe Center (CGC) is founded as the \"Center for Women's Studies and Gender Research\" in Frankfurt am Main.","link":"https://aktuelles.uni-frankfurt.de/forschung/20-jahre-interdisziplinaere-"},{"year":1997,"title":"Publication of 'Zeros and Ones' by Sadie Plant","category":"Book","month":9,"desc":"Sadie Plant: Zeros and Ones, Digital Women and the New Technoculture, Fourth Estate, London; Doubleday, New York, 1997","link":""},{"year":1997,"title":"Official Launch of the WNBA","category":"Sports","month":4,"desc":"The WNBA launches, giving women's professional basketball a platform in the US.","link":""},{"year":1998,"title":"TIME Magazine Cover: 'Is Feminism Dead?'","category":"Media","month":6,"desc":"»Is Feminism Dead?« appears on the cover of TIME magazine. The provocative headline sparks a wide debate about the state and perception of feminism in the 1990s.","link":""},{"year":1998,"title":"150th Anniversary of the Women's Rights Movement","category":"Activism","month":7,"desc":"150th anniversary of the Women's Rights Movement, commemorated worldwide with events tracing back to the 1848 Seneca Falls Convention.","link":""},{"year":1998,"title":"Landmark ICTR Judgment (The Akayesu Case)","category":"International","month":9,"desc":"In the Akayesu case, the ICTR delivered the world's first genocide conviction by an international court and, for the first time, legally recognized rape as an act of genocide — a landmark for gender justice in international law.","link":""},{"year":1998,"title":"Northern Ireland Women's Coalition and the Good Friday Agreement","category":"International","month":4,"desc":"In the aftermath of the Good Friday Agreement, women in Northern Ireland — led by the Northern Ireland Women's Coalition, co-founded by Monica McWilliams — helped shape the 1998 peace process, bringing perspectives on reconciliation and inclusion into a historically male-dominated negotiation.","link":""},{"year":1999,"title":"Serena Williams Wins First US Open Title","category":"Sports","month":9,"desc":"Serena Williams wins the US Open at just 17 years old, claiming her first Grand Slam title.","link":""},{"year":1999,"title":"Le Tigre Releases Debut Album","category":"Music","month":10,"desc":"Le Tigre's debut album was released in October 1999. Fronted by Kathleen Hanna, the Riot Grrrl and art-punk band created a lo-fi classic combining feminist lyrics with electro beats, samplers, and a punk attitude.","link":""},{"year":1999,"title":"Publication of 'When Chickenheads Come Home to Roost' by Joan Morgan","category":"Book","month":3,"desc":"Joan Morgan's When Chickenheads Come Home to Roost coined the term 'hip-hop feminism,' becoming a key third-wave feminist text by openly confronting the contradictions between feminist theory and Black women's lived experience with hip-hop, sexuality, and pop culture.","link":""},{"year":1999,"title":"1999 Women's World Cup in the USA","category":"Sports","month":6,"desc":"The 1999 Women's World Cup in the USA is regarded as a historic milestone that professionalised women's football and triggered an unprecedented global boom.","link":""},{"year":1999,"title":"Introduction of the Pacte Civil de Solidarité (PACS) in France","category":"International","month":10,"desc":"The Pacte Civil de Solidarité (PACS) is introduced – a registered partnership for same-sex and opposite-sex couples offering tax and social security benefits.","link":""},{"year":2000,"title":"Charter of Fundamental Rights of the European Union","category":"International","month":12,"desc":"The EU adopted the Charter of Fundamental Rights of the European Union, which, among other things, prohibits discrimination on the basis of sex. An important tool for promoting gender equality.","link":""},{"year":2000,"title":"The Feminist Expo 2000","category":"Activism","month":3,"desc":"The Feminist Expo 2000, organized by the Feminist Majority Foundation and Ms. Magazine in Baltimore, Maryland, becomes the largest feminist convention in two decades, bringing together activists, scholars, and artists to discuss women's rights, representation, and social change.","link":""},{"year":2000,"title":"UN Resolution 1325 on Women, Peace and Security","category":"International","month":10,"desc":"UN Resolution 1325 on women, peace and security. For the first time, the UN recognises the central role of women in peace processes and conflict resolution.","link":""},{"year":2001,"title":"Enactment of the Civil Partnership Act","category":"Germany","month":8,"desc":"Enactment of the Civil Partnership Act.","link":"https://www.boell.de/de/2018/07/03/von-welle-zu-welle"},{"year":2001,"title":"Bundesgleichstellungsgesetz Comes into Force","category":"Germany","month":12,"desc":"The Bundesgleichstellungsgesetz comes into force and promotes gender-neutral language in the federal administration.","link":""},{"year":2001,"title":"Parental Leave Act Amendment","category":"Germany","month":1,"desc":"Parental Leave Act: Fathers and mothers can raise and care for their children together during the first three years. During this time, they are entitled to work part-time for up to 30 hours per week at companies with more than 15 employees.","link":"https://www.uni-bielefeld.de/uni/profil/gleichstellung/nachgelesen/geschichte/"},{"year":2001,"title":"Lifting of Armed Service Restrictions in the Bundeswehr","category":"Germany","month":1,"desc":"The last professional ban on women in Germany is lifted. From now on, they can serve in the Bundeswehr without restrictions, including armed service. Alice Schwarzer, long criticized for demanding equal access since 1978, argued that women should have the same choice as men — to serve or to refuse. …","link":"https://www.emma.de/artikel/35-jahre-frauenbewegung-die-chronik-der-erfolge-263867"},{"year":2001,"title":"Founding of the African Feminist Forum","category":"Activism","month":11,"desc":"Founding of the African Feminist Forum. The forum creates a pan-African platform for feminist solidarity and political strategies.","link":""},{"year":2001,"title":"Volvo YCC All-Female Design Team","category":"Design","month":10,"desc":"Volvo YCC - the first all-female design team in automotive design. In the fall of 2001, Volvo assembles a concept team made up entirely of women to develop the concept car «Your Concept Car» (YCC).","link":""},{"year":2002,"title":"Maternity Protection Act Amendment","category":"Germany","month":6,"desc":"In 2002, the Maternity Protection Act is amended to further strengthen the rights of pregnant women and mothers. The maternity protection period after a premature birth is extended, ensuring that affected mothers can fully claim their entitled leave. In addition, maternity protection periods and …","link":"https://www.uni-"},{"year":2002,"title":"Enactment of the Gewaltschutzgesetz","category":"Germany","month":1,"desc":"The Gewaltschutzgesetz comes into force. The law provides civil law protection against acts of violence and stalking. Perpetrators can be removed from the shared home, and protection orders such as restraining orders and orders prohibiting contact can be issued.","link":"https://www.uni-bielefeld.de/uni/profil/gleichstellung/nachgelesen/geschichte/"},{"year":2002,"title":"Jean Paul Gaultier's 'Gender Bender' Runway Show","category":"Fashion","month":1,"desc":"Gender Bender. Jean Paul Gaultier's 2002 show blurred gender boundaries, mixing corsets, skirts, and suits to question fixed identities. It turned the runway into a celebration of fluidity and self-expression.","link":""},{"year":2003,"title":"Founding of the Institute for Gender Research in Medicine","category":"Academia","month":5,"desc":"An important milestone: The founding of the Institute for Gender Research in Medicine at Charité - Universitätsmedizin Berlin in 2003. It marks a significant step towards systematically integrating gender perspectives into medical research, education, and clinical practice.","link":"https://www.aekb.de/aktuelles/detail/gendermedizin-im-medizinstudium-verankern"},{"year":2003,"title":"Retroactive Preventive Detention for Sex Offenders","category":"Germany","month":12,"desc":"Preventive detention for sex offenders can now be ordered retroactively. Until now, this had to be decided in the final court hearing. This often resulted in offenders being released after serving their prison sentence. Sometimes even earlier; due to good behavior.","link":"https://www.emma.de/artikel/35-jahre-frauenbewegung-die-chronik-der-erfolge-263867"},{"year":2003,"title":"German Women's National Soccer Team Wins World Cup","category":"Sports","month":10,"desc":"In Los Angeles, forward Nina Künzer scores the winning header for the German women's national soccer team. Thirty-three years after the DFB lifted its ban on women's soccer, we are world champions! Twelve million viewers cheer on the players in front of their TV screens across Germany and give them …","link":"https://www.emma.de/artikel/35-jahre-frauenbewegung-die-chronik-der-erfolge-263867"},{"year":2003,"title":"Publication of 'Sisterhood Is Forever' Anthology","category":"Book","month":3,"desc":"»Sisterhood Is Forever«, edited by Robin Morgan, is published, featuring sixty original essays by more than fifty women. The anthology amplifies Feminist voices for a new millennium, addressing contemporary issues in gender equality and activism.","link":""},{"year":2004,"title":"Founding of the 'Feminist Legal Institute'","category":"Germany","month":4,"desc":"Founded in Hamburg in 2004, the »Feminist Legal Institute« (Feministisches Rechtsinstitut, FRI) is a nationwide platform for female lawyers offering training and organizing campaigns. The institute emphasizes that law reflects social power structures and that shifts in gender relations are mirrored …","link":"https://frauenmediaturm.de/neue-frauenbewegung/recht-rechtsprechung/"},{"year":2004,"title":"Vivienne Westwood Retrospective at the V&A Museum","category":"Exhibition","month":4,"desc":"As part of a solo exhibition, the Victoria & Albert Museum in London presents a retrospective of fashion designer Vivienne Westwood's work.","link":""},{"year":2004,"title":"Federal Ministry Study on Violence Against Women (Part 1)","category":"Academia","month":12,"desc":"In December 2004, the Federal Ministry for Women's Affairs published the study *Living Conditions, Safety, and Health Women in Germany* (Lebenssituation, Sicherheit und Gesundheit von Frauen in Deutschland). With 10,000 respondents, it is the largest study ever conducted in Germany on the topic of …","link":"https://frauenmediaturm.de/neue-frauenbewegung/frauenhaeuser/"},{"year":2004,"title":"Publication of 'Feminism is for Everybody' by bell hooks","category":"Book","month":10,"desc":"Feminism is for everybody. In engaging and provocative style, bell hooks introduces a popular theory of feminism rooted in common sense and the wisdom of experience. Hers is a vision of a beloved community that appeals to all those committed to equality, mutual respect, and justice.","link":""},{"year":2004,"title":"Federal Ministry Study on Violence Against Women (Part 2 - Findings)","category":"Academia","month":12,"desc":"The Federal Ministry for Women publishes Germany's largest study on violence against women. It shows that about one in four women experiences physical and/or sexual violence by a partner, with severe cases across all social backgrounds, including many migrant women.","link":""},{"year":2004,"title":"Wangari Maathai Awarded Nobel Peace Prize","category":"Activism","month":10,"desc":"The first Black African to be awarded the Nobel Peace Prize was the Kenyan environmental and political activist Wangari Maathai. Her contribution to sustainable development, democracy and peace has been widely recognised, primarily as a consequence of her work in support of the Green Belt Movement.","link":""},{"year":2005,"title":"Angela Merkel Becomes Germany's First Female Chancellor","category":"Politics","month":11,"desc":"Angela Merkel becomes the first female chancellor of Germany.","link":"https://www.uni-bielefeld.de/uni/profil/gleichstellung/nachgelesen/geschichte-"},{"year":2005,"title":"Launch of Marea Verde Campaign in Argentina","category":"Activism","month":5,"desc":"Launch of the Marea Verde (Green Wave) campaign in Argentina to fight for 'free, safe, and cost-free abortion'.","link":"https://www.npla.de/lexikon/marea-verde/"},{"year":2005,"title":"Patricia Urquiola Named 'Designer of the Year'","category":"Design","month":4,"desc":"Patricia Urquiola has been named 'Designer of the Year'. The Spanish-Italian designer has made her mark on the world of furniture and product design with a sensitive, often feminine design language.","link":""},{"year":2005,"title":"Launch of UN Women 'HeForShe' Initiative","category":"Activism","month":9,"desc":"The UN Women »HeForShe« initiative sets the foundation for a global campaign that involves men and boys in advancing gender equality, promoting shared responsibility and united efforts to challenge and dismantle patriarchal systems.","link":""},{"year":2006,"title":"General Equal Treatment Act (AGG) Enactment","category":"Germany","month":8,"desc":"The General Equal Treatment Act (AGG) goes into effect. As part of the implementation of the European Union's equal treatment directives, the Federal Anti-Discrimination Agency is also established.","link":""},{"year":2006,"title":"Unadjusted Gender Pay Gap in Germany at 23%","category":"Economics","month":10,"desc":"In 2006, the unadjusted gender pay gap in Germany stands at 23%. In the western federal states and Berlin, it amounts to 24%, while in the eastern states it is only 6%. This significant difference reflects the distinct historical, economic, and structural developments between East and West Germany.","link":"https://www.destatis.de/DE/Themen/Querschnitt/35-Jahre-Deutsche-Einheit/_inhalt.html"},{"year":2006,"title":"Taylor Swift Releases Debut Album","category":"Music","month":10,"desc":"Taylor Swift: on the rise. Taylor Swift releases her debut album. This launch lays the foundation for her rise as a feminist icon, championing female empowerment and agency while becoming one of the most successful artists of all time.","link":""},{"year":2007,"title":"Second Action Plan to Combat Violence Against Women","category":"Germany","month":9,"desc":"On September 26, 2007, the German Federal Cabinet adopted the \"Zweiten Aktionsplan zur Bekämpfung von Gewalt gegen Frauen.\" Its goal is to provide women with lasting protection against violence in all areas of life.","link":"https://www.uni-bielefeld.de/uni/profil/gleichstellung/nachgelesen/geschichte-"},{"year":2007,"title":"Founding of SheSays Creative Network","category":"Design","month":3,"desc":"SheSays is founded - a free mentoring and event network for women/non-binary people in the creative/design industry; 50+ cities.","link":""},{"year":2007,"title":"Britney Spears Breakdown & Media Misogyny","category":"Music","month":2,"desc":"Britney Spears Breakdown: In 2007, Britney Spears' breakdown becomes a mirror of the misogyny embedded in pop culture. Her public unravelling is consumed by tabloids and late-night shows, turning a woman's pain into entertainment. The incident exposes how female celebrities are policed, sexualized …","link":""},{"year":2007,"title":"EU Workplace Equality Regulation","category":"International","month":7,"desc":"With the introduction of a new EU regulation on workplace equality, the European Union strengthens the rights of women in employment and career advancement. The legislation aims to close the gender gap pay, promote equal opportunities in leadership positions, and establish clearer accountability …","link":""},{"year":2007,"title":"'Girl Power' Commercialization in Pop Culture","category":"Media","month":6,"desc":"»Girl Power« continues to shape the pop culture of the 2000s. After the Spice Girls, the slogan becomes a global marketing term that oscillates between genuine empowerment and commercialization.","link":""},{"year":2007,"title":"Equal Prize Money Introduced at Wimbledon","category":"Sports","month":2,"desc":"Wimbledon agrees to equal prize money for men and women, completing equal pay across all four Grand Slams.","link":""},{"year":2008,"title":"First Observation of Equal Pay Day in Germany","category":"Activism","month":4,"desc":"Equal Pay Day, which was first established in the U.S. in 1996 by the National Committee for Pay Equity, will be observed in Germany for the first time on April 15, 2008. Women are protesting against the so-called 'gender pay gap' - that is, the pay gap between men and women, which stands at about …","link":"https://frauenmediaturm.de/neue-frauenbewegung/hausarbeit-lohngerechtigkeit/"},{"year":2008,"title":"Launch of Missy Magazine","category":"Media","month":10,"desc":"Launch of Missy Magazine. A magazine that covers pop culture, politics, and style from a feminist perspective.","link":"https://missy-magazine.de/ueber-missy/"},{"year":2008,"title":"'Sex and the City' Movie Premiere","category":"Media","month":5,"desc":"»Sex and the City« the movie premieres worldwide, drawing massive attention and sparking debates on female friendship, sexuality, and women's agency in mainstream media, while highlighting the complexities of modern womanhood and public perceptions of female desire.","link":""},{"year":2009,"title":"Berlin Court Landmark Decision on AGG and Statistics","category":"Music","month":6,"desc":"The Berlin Regional Labor Court ruled that the music rights collecting society Gema had violated the General Equal Treatment Act. The decision was significant because a court accepted a plaintiff's statistics as evidence.","link":""},{"year":2009,"title":"Gender Inclusive Cities Programme (2009-2011)","category":"Academia","month":2,"desc":"Gender Inclusive Cities Programme (2009-2011). This programme (Women in Cities International) was implemented in four cities (Dar es Salaam, Delhi, Petrozavodsk, Rosario) and aimed to collect data on gender inclusion and exclusion in cities, including sexual harassment in public spaces and to …","link":""},{"year":2009,"title":"Founding of Hall of Femmes Project","category":"Design","month":3,"desc":"Hall of Femmes is a project, based in Sweden, aiming to highlight the work of women in art direction and design.[1] The designers Samira Bouabana and Angela Tillman Sperandio founded the project in 2009 with the intention to revise design history by paying tribute to the women who made …","link":""},{"year":2009,"title":"Michelle Obama Becomes First Black First Lady","category":"Politics","month":1,"desc":"Michelle Obama becomes the first Black First Lady of the United States, using her platform to advocate for education, health, and women's empowerment, while redefining public perceptions of race, gender, and leadership in American politics.","link":""},{"year":2010,"title":"UN Launch of Safe Cities & Safe Public Spaces Programme","category":"Activism","month":11,"desc":"In 2010, UN organisations (e.g. UN Women) launched programmes such as 'Safe Cities Free of Violence against Women and Girls'. This led to a growing recognition that public spaces must also be assessed in terms of safety and gender-specific aspects.","link":"https://www.unwomen.org/en/news/stories/2016/10/putting-gender-equality-at-the-heart-of-the-new-urban-agenda?utm_source=chatgpt.com"},{"year":2010,"title":"Argentina Legalizes Same-Sex Marriage Nationwide","category":"International","month":7,"desc":"Argentina becomes the first country in the Americas to legalize same-sex marriage nationwide, with equal adoption rights.","link":""},{"year":2011,"title":"Beyoncé Releases Feminist Anthem 'Run the World (Girls)'","category":"Music","month":4,"desc":"'Run the World (Girls)' (2011) by Beyonce is an energetic feminist anthem that celebrates female strength, independence and solidarity. With its powerful beats and the message 'Who run the world? Girls!', the song makes a statement in favour of self-assured female roles in the modern context of pop …","link":""},{"year":2011,"title":"Lady Gaga Releases 'Born This Way'","category":"Music","month":2,"desc":"Lady Gaga – Born This Way (2011). Body Positivity, Gender-Identity, LGBTQ+ Empowerment.","link":""},{"year":2011,"title":"Global Spread of SlutWalks Protests","category":"Activism","month":4,"desc":"At Slutwalks, demonstrators protest against the claim that women who dress provocatively are to blame if they are sexually harassed or even raped.","link":""},{"year":2012,"title":"Publication of 'Women in Graphic Design 1890–2012'","category":"Book","month":3,"desc":"The book 'Women in Graphic Design 1890-2012', edited by Dr Gerda Breuer and Dr. Julia Meer, is published by Jovis Verlag.","link":""},{"year":2012,"title":"Kat Gordon Founds the '3% Movement'","category":"Activism","month":9,"desc":"'3% Movement' is an initiative founded by Kat Gordon in 2012 to tackle the under-representation of women in the US advertising industry.","link":""},{"year":2012,"title":"Premiere of Lena Dunham's HBO Series 'Girls'","category":"Media","month":4,"desc":"Lena Dunham's HBO series 'Girls' is launching. It depicts the real-life experiences of young women beyond traditional standards of beauty and success.","link":""},{"year":2012,"title":"Mass Protests Against Sexual Violence in New Delhi","category":"Activism","month":12,"desc":"Thousands of protesters streamed into the heart of New Delhi to demand justice and better policing in the wake of the brutal rape of a 23-year-old medical student. In the picture you can see local Police use water cannons against the protestors.","link":""},{"year":2013,"title":"Hanover Introduces Gender-Neutral Language","category":"Germany","month":12,"desc":"The city administration of Hanover is the first German city to introduce gender-neutral language in official documents.","link":""},{"year":2013,"title":"Founding of the International Gender Design Network","category":"Design","month":3,"desc":"The International Gender Design Network was founded in 2013. It was established to promote and intensify the discourse, awareness and relevance of gender design, with the aim of fostering gender awareness internationally and advancing gender-sensitive communication and development.","link":""},{"year":2013,"title":"Birkenstock Equal Pay Case Ruling by Koblenz Court","category":"Germany","month":9,"desc":"In September 2013, the Koblenz Labour Court ruled in favour of a female employee of Birkenstock who had taken legal action to claim same pay as her male colleagues. At a staff meeting in autumn 2012, the employee had learnt that she and her female colleagues had been receiving an hourly wage that …","link":"https://frauenmediaturm.de/neue-frauenbewegung/hausarbeit-lohngerechtigkeit/"},{"year":2013,"title":"Launch of Germany's National Violence Helpline","category":"Germany","month":3,"desc":"The helpline for violence against women (Gewalt gegen Frauen), set up in March 2013 by the Federal Office for Family Affairs and Civil Society Functions (BAFzA), recorded 47,504 calls in its first year.","link":"https://frauenmediaturm.de/neue-frauenbewegung/frauenhaeuser/"},{"year":2013,"title":"Founding of 'Ladies that UX' Global Community","category":"Design","month":8,"desc":"Ladies that UX – International Community for UX-Designers. A community of women in UX who support each other, push the UX boundaries, and promote skill and talent.","link":""},{"year":2013,"title":"Establishment of the Black Lives Matter Movement","category":"Activism","month":7,"desc":"Black Lives Matter is founded. The movement emerges following the killing of Trayvon Martin and links discourses on racism and gender in an intersectional way.","link":""},{"year":2014,"title":"Domestic Violence Crime Statistics in Germany","category":"Germany","month":11,"desc":"73,830 women file charges for bodily injury caused by their (ex-)husbands or (ex-)partners. In the same year, 241 women are killed by their (ex-)partners.","link":"https://frauenmediaturm.de/neue-frauenbewegung/frauenhaeuser/"},{"year":2014,"title":"Growth of Female Representation in German Courts","category":"Germany","month":1,"desc":"In 2014, 42% of judges were women. Even at Germany's highest court, the Federal Constitutional Court, one in three judges is a woman.","link":"https://frauenmediaturm.de/neue-frauenbewegung/recht-rechtsprechung/"},{"year":2014,"title":"AIGA Launches the 'Double or Nothing' Movement","category":"Design","month":3,"desc":"AIGA, the largest professional association for design in the US, launches Double or Nothing, a movement aimed at doubling the number of women leaders in design.","link":""},{"year":2014,"title":"Premiere of Amazon's Mainstream Queer Series 'Transparent'","category":"Media","month":2,"desc":"Transparent (Amazon series) is launching. The series brings trans and queer family stories to the mainstream for the first time.","link":""},{"year":2014,"title":"Malala Yousafzai Wins the Nobel Peace Prize","category":"Activism","month":10,"desc":"Malala Yousafzai wins the Nobel Peace Prize. She becomes the youngest Nobel laureate and a symbol of girls' right to education.","link":""},{"year":2014,"title":"Marvel Introduces First Muslim Female Title Character","category":"Book","month":2,"desc":"The first Muslim female Marvel character, 'Ms. Marvel', is getting her own comic. Kamala Khan is set to become a new figurehead for diversity in mainstream comics.","link":""},{"year":2015,"title":"Introduction of Legal Women's Quota in Germany","category":"Germany","month":3,"desc":"Introduction of a women's quota by law in leadership positions in the private sector and public service.","link":""},{"year":2015,"title":"German Orthography Council Statement on Gender Star","category":"Germany","month":3,"desc":"The Council for German Orthography recognizes the use of the gender star, but recommends restraint in its use.","link":""},{"year":2015,"title":"Founding of the 'Ni Una Menos' Movement","category":"Activism","month":6,"desc":"Ni una Menos: 'A feminist movement against violence against women and femicide, founded in Argentina in 2015. This activist network is an important voice for feminist movements across Latin America. Ni una Menos is now active in every country in Latin America, as well as in Asia and Europe.'","link":"https://www.npla.de/lexikon/ni-una-menos/"},{"year":2015,"title":"Founding of 'Ladies, Wine & Design' (LW&D)","category":"Design","month":12,"desc":"Ladies, Wine&Design: LW&D was founded in 2015 by Jessica Walsh. Only 1% of creative agencies are founded by women & non-binary people, and the numbers are even smaller for women/non-binary BIPOC. The mission is to see more diversity in the creative industry, especially within leadership roles. LW&D …","link":""},{"year":2015,"title":"Dior Launches 'We Should All Be Feminists' T-Shirt","category":"Fashion","month":9,"desc":"Dior is launching the 'We Should All Be Feminists' T-shirt. Fashion becomes a political statement and feminism becomes an integral part of luxury brands.","link":""},{"year":2016,"title":"Launch of 'And She Was Like: BAM!' Initiative","category":"Design","month":5,"desc":"Launch of 'And She Was Like: BAM!', a queer-feminist initiative.","link":"https://andshewaslikebam.de/"},{"year":2016,"title":"Iris van Herpen 'Transforming Fashion' Exhibition","category":"Fashion","month":1,"desc":"Iris van Herpen - Transforming Fashion, High Museum of Art, Atlanta. The first major US exhibition of her techno-couture.","link":""},{"year":2016,"title":"Founding of the Female Design Council (FDC)","category":"Design","month":9,"desc":"The Female Design Council (FDC) is founded in 2016 to support women in design, connect them, and promote their visibility in the design industry. The FDC encourages dialogue and action on the challenges women face in a predominantly male field.","link":""},{"year":2016,"title":"'No Means No' Consent Principle Enshrined in German Law","category":"Germany","month":7,"desc":"No means no! This principle was enshrined in German law with the reform of sexual criminal law in 2016 and means that all non-consensual sexual acts are punishable by law.","link":""},{"year":2016,"title":"Donald Trump's Audio Leak Becomes Sexism Symbol","category":"Politics","month":10,"desc":"Donald Trump: 'Grab 'em by the pussy' - The phrase has become a symbol of sexism and abuse of power in politics.","link":""},{"year":2017,"title":"Enactment of the Pay Transparency Act in Germany","category":"Germany","month":3,"desc":"The law \"Förderung der Transparenz von Entgeltstrukturen\" came into force on July 6, 2017. This supports the enforcement of the principle of \"equal pay for equal or equivalent work\" for women and men in practice.","link":""},{"year":2017,"title":"Introduction of 'Marriage for All' in Germany","category":"Germany","month":6,"desc":"Introduction of 'marriage for all', extending marriage to same-sex couples.","link":""},{"year":2017,"title":"Inaugural Presentation of the Iphigenia Gender Design Award","category":"Design","month":9,"desc":"The first Iphigenia Gender Design Award was presented in 2017, organised by the International Gender Design Network (iGDN). This international design award recognises gender-sensitive work and organisations that promote greater gender equality.","link":""},{"year":2017,"title":"Launch of Ding Magazine by superrrllab","category":"Media","month":9,"desc":"Ding Magazine, 1st issue by superrrllab. DING is a periodical publication focused on the internet and associated topics. It serves as a focal point for individuals engaged in the exploration of the intersection between society, emerging technologies and the arts. The magazine was initiated in 2017 …","link":""},{"year":2017,"title":"Rei Kawakubo / Comme des Garçons Met Exhibition","category":"Exhibition","month":5,"desc":"Rei Kawakubo/Comme des Garçons – Art of the In-Between, The Metropolitan Museum of Art (Costume Institute), New York. A rare monograph on a living designer.","link":"https://www.metmuseum.org/exhibitions/listings/2017/rei-kawakubo"},{"year":2017,"title":"Global Spread of the #MeToo Hashtag","category":"Activism","month":10,"desc":"The #MeToo Hashtag—shaped by Tarana Burke and Alyssa Milano—brings abusive power structures in the film industry to public attention.","link":""},{"year":2017,"title":"Publication of 'Gender Design – Explorations between Theory and Empiricism'","category":"Academia","month":10,"desc":"The publication 'Gender Design – Explorations between Theory and Empiricism' is edited by Uta Brandes and published by Birkhäuser.","link":""},{"year":2017,"title":"TIME Magazine Names 'The Silence Breakers' Person of the Year","category":"Media","month":12,"desc":"Under the slogan 'The Silence Breakers', Time-magazine has named the #MeToo movement its Person of the Year for 2017.","link":""},{"year":2018,"title":"Legal Recognition of the Third Gender Option ('divers') in Germany","category":"Germany","month":12,"desc":"Introduction of the third gender option, 'divers', in the civil register: Inter* and non-binary people can now officially choose a gender-neutral option, which has implications for personnel files and employment contracts.","link":""},{"year":2018,"title":"Launch of the #TimesUp Movement","category":"Activism","month":1,"desc":"The #TimesUp movement launches, uniting women across industries to combat sexual harassment and inequality. Through legal support, public advocacy, and cultural visibility, it challenges systemic sexism and demands accountability in workplaces worldwide.","link":""},{"year":2019,"title":"Founding of SUPERRR Lab","category":"Activism","month":5,"desc":"SUPERRR Lab: is a not-for-profit organisation working at the intersection of technology and society, founded in 2019 by Elisa Lindinger and Julia Kloiber. 'To a feminist, digital future'. (It challenges existing paradigms of digitalisation by bringing new perspectives to the debate surrounding …","link":"https://www.bmz-digital.global/en/5-questions-for-elisa-lindinger-co-founder-superrr-lab/"},{"year":2019,"title":"Giorgia Lupi Joins Pentagram as Partner","category":"Design","month":5,"desc":"Known for her amazing infographics, Giorgia Lupi becomes one of the few female Pentagram Partners. She is one of the most lauded designers of her generation and a prominent voice in the field of data design.","link":"https://www.pentagram.com/about/giorgia-lupi"},{"year":2019,"title":"Publication of 'DESIGN(H)ERS'","category":"Book","month":5,"desc":"»DESIGN(H)ERS: A Celebration of Women in Design Today« by Viction:ary is published.","link":""},{"year":2019,"title":"Publication of 'Invisible Women' by Caroline Criado Perez","category":"Book","month":3,"desc":"'Invisible Women – How a Data-Driven World Ignores Half the Population' by Caroline Criado Perez. The book describes the adverse effects on women caused by androcentrism and gender bias in the collection of large amounts of data.","link":"https://de.wikipedia.org/wiki/Unsichtbare_Frauen"},{"year":2019,"title":"'Camp: Notes on Fashion' Met Exhibition","category":"Exhibition","month":5,"desc":"The exhibition \"Camp: Notes on Fashion\" at the Metropolitan Museum of Art explores the aesthetics of exaggeration, queerness, and identity in fashion.","link":""},{"year":2019,"title":"Berlin Declares International Women's Day a Public Holiday","category":"Germany","month":1,"desc":"Berlin declares March 8, International Women's Day, a public holiday, becoming the first federal state to send a political signal in favor of equality.","link":""},{"year":2019,"title":"The New York Times Launches '1619 Project'","category":"Media","month":8,"desc":"The New York Times' \"1619 Project\" from places the history of slavery and its aftermath at the center of American identity. It shows how racism and patriarchy interact and gives visibility to the voices of Black women who, despite double oppression, have contributed significantly to cultural and …","link":""},{"year":2019,"title":"Consecutive Master's in Political Science Gender Studies at FU Berlin","category":"Academia","month":10,"desc":"Since the winter semester 2019/20, the Otto Suhr Institute in Berlin offers a new consecutive master's program in political science gender studies with a focus on intersectionality.","link":""},{"year":2019,"title":"Taiwan Legalizes Same-Sex Marriage","category":"Germany","month":5,"desc":"Taiwan legalizes same-sex marriage, as a first country in Asia.","link":""},{"year":2019,"title":"Gender Parity and Same-Sex Marriage Achievements","category":"International","month":6,"desc":"Ethiopia and Rwanda near gender parity in cabinet/parliament; several countries (Austria, Ecuador) legalize same-sex marriage.","link":""},{"year":2020,"title":"DIW Berlin Study on LGBTQI* Discrimination","category":"Academia","month":9,"desc":"Study by DIW Berlin and Bielefeld University: The research shows that 30 per cent of LGBTQI* people experience discrimination in the workplace. Trans* people are particularly affected, with over 40 per cent reporting instances of discrimination. Many LGBTQI* people avoid certain sectors for fear of …","link":""},{"year":2020,"title":"Publication of 'How many female type designers do you know?'","category":"Book","month":6,"desc":"The book »How many female type designers do you know?« was published by KISD Alumna Yulia Popova.","link":""},{"year":2020,"title":"Neri Oxman 'Material Ecology' MoMA Exhibition","category":"Exhibition","month":2,"desc":"Neri Oxman – Material Ecology, The Museum of Modern Art (MoMA), New York. The first major museum exhibition dedicated to Oxman's material-driven design.","link":""},{"year":2020,"title":"Gae Aulenti Retrospective at Vitra Design Museum","category":"Exhibition","month":2,"desc":"Vitra Design Museum presents the exhibition 'Gae Aulenti: A Creative Universe'. A solo exhibition dedicated to the designer and architect. The Italian Gae Aulenti is regarded as one of the most significant architects and designers of the post-war period. Aulenti also gained international …","link":""},{"year":2020,"title":"Publication of 'Gender (&) Design'","category":"Book","month":6,"desc":"Tom Bieling, a graduate of KISD, publishes the book \"Gender (&) Design: Positions on Gendering in Design Cultures.\" The anthology addresses the topic of gendering in design from an interdisciplinary perspective.","link":""},{"year":2020,"title":"Harvey Weinstein Conviction Milestone","category":"International","month":2,"desc":"Harvey Weinstein's conviction marks a milestone for the #MeToo movement and symbolizes the fight against sexual violence in the entertainment industry.","link":""},{"year":2020,"title":"Viral Success of 'Be a Lady They Said'","category":"Media","month":2,"desc":"Video 'Be a Lady They Said' (Cynthia Nixon) is going viral. The video exposes the contradictory social expectations placed on women.","link":""},{"year":2020,"title":"EU and UN Gender Equality Commitments","category":"International","month":3,"desc":"International organizations such as the EU and the UN commit to structural gender equality goals through their strategies to combat gender discrimination and promote the equal participation of women and men in all areas of life.","link":""},{"year":2020,"title":"Harry Styles' Vogue Cover Sparks Gender Expression Debate","category":"Fashion","month":11,"desc":"Harry Styles wore a periwinkle blue lace gown (paired with a tuxedo jacket) by Gucci on the cover of Vogue, becoming one of the first male pop stars to wear a dress in a major fashion magazine cover story. Symbol of post-binary masculinity in global pop culture; sparked debate over \"feminizing\" men …","link":""},{"year":2021,"title":"Rehabilitation of Discriminated Soldiers in Germany","category":"Germany","month":5,"desc":"The Bundestag passes a law on the rehabilitation of discriminated soldiers. The law rehabilitates and compensates LGBTQ+ individuals who were disadvantaged in the German Armed Forces because of their sexual orientation or gender identity.","link":""},{"year":2021,"title":"Publication of 'Typohacks'","category":"Book","month":3,"desc":"Publication 'Typohacks' by Hannah Witte. This is the first handbook to address the topic of gender-sensitive typography in the German language. The volume contains a comprehensive introduction to current methods of gendering as well as a discussion of anti-discriminatory language use. In addition …","link":""},{"year":2021,"title":"Publication of 'Extra Bold'","category":"Book","month":5,"desc":"In 2021, the book entitled 'Extra Bold: A Feminist, Inclusive, Anti-Racist, Non-Binary Field Guide for Graphic Designers' was published. It explores practical, intersectional perspectives on education and professional practice.","link":""},{"year":2021,"title":"Publication of 'Woman Made: Great Women Designers'","category":"Book","month":9,"desc":"The book »Woman Made: Great Women Designers« was published by Jane Hall. Great Women Designers\" in the Phaidon Verlag. This book constitutes the most comprehensive and fully illustrated compendium on women designers ever published. It celebrates more than 200 women product designers from the early …","link":""},{"year":2021,"title":"Publication of 'Women Design' by Libby Sellers","category":"Book","month":6,"desc":"Libby Sellers is responsible for the publication of »Women Design«. The publication »Women Design« profiles a selection of the most dynamic female designers from the modern era, showcasing their finest work and celebrating their enduring influence. The subjects of the publication include …","link":"https://www.re-thinkingthefuture.com/rtf-architectural-reviews/a11466-book-in-focus-women-design-pioneers-from-the-twentieth-century-to-today-by-libby-sellers/"},{"year":2021,"title":"'Here We Are! Women in Design 1900 – Today' Exhibition","category":"Exhibition","month":9,"desc":"With the exhibition 'Here We Are! Women in Design 1900 – Today', the Vitra Design Museum explored the role of women in design history in depth for the first time. The exhibition focuses on around 80 female designers from the last 120 years – ranging from furniture, fashion and product designers to …","link":""},{"year":2021,"title":"Norway Women's Beach Handball Bikini Protest","category":"Sports","month":7,"desc":"3rd of October 2021: Norway's women's beach handball team refused to compete in the required bikini bottoms and wore shorts instead — earning them a fine for »improper clothing.« After the backlash, the International Handball Federation caved, now allowing players to wear short, tight shorts …","link":""},{"year":2021,"title":"Sarah Voss Full-Body Suit Uniform Protest","category":"Sports","month":4,"desc":"At the 2021 European Championships in Basel, German gymnast Sarah Voss became the first to wear a full-body suit instead of the usual bikini-cut leotard. The 21-year-old from Cologne said the move was meant to send a message against sexism in sport.","link":""},{"year":2021,"title":"Kamala Harris Inauguration","category":"Politics","month":1,"desc":"Kamala Harris becomes the first female, Black, and South Asian-American Vice President of the United States.","link":""},{"year":2022,"title":"Appointment of First German Queer Commissioner","category":"Politics","month":1,"desc":"Appointment of Sven Lehmann as the German government's first queer commissioner.","link":""},{"year":2022,"title":"Adoption of 'Queer Life' Action Plan","category":"Germany","month":11,"desc":"Adoption of the 'Queer Life' action plan, comprising 134 measures across six areas of action: legal recognition, participation, safety, health, strengthening of support and community structures, and international affairs.","link":""},{"year":2022,"title":"#OutInChurch Initiative and Labor Law Reform","category":"Germany","month":1,"desc":"The #OutInChurch initiative leads to a reform of church labor law. Until then, queer employees in Catholic institutions can be dismissed because of their sexual orientation.","link":""},{"year":2022,"title":"First Independent Federal Anti-Discrimination Commissioner","category":"Germany","month":7,"desc":"Ferda Ataman is the first Independent Federal Commissioner for Anti-Discrimination.","link":""},{"year":2022,"title":"Publication of 'Cyberfeminism Index'","category":"Activism","month":11,"desc":"Publication of »Cyberfeminism Index« by Mindy Seu. In Cyberfeminism Index, hackers, scholars, artists, and activists of all regions, races and sexual orientations consider how humans might reconstruct themselves by way of technology.","link":"https://cyberfeminismindex.com/about/"},{"year":2022,"title":"Repeal of Section 219a in Germany","category":"Germany","month":6,"desc":"Repeal of Section 219a in Germany. Female doctors are now finally allowed to provide information about terminations of pregnancy without facing criminal charges.","link":""},{"year":2022,"title":"Women's European Football Championship Final","category":"Sports","month":7,"desc":"Women's European Football Championship final: England beat Germany. The tournament breaks attendance records and becomes a symbol of the rise of women's football.","link":""},{"year":2022,"title":"Iran's 'Women, Life, Freedom' Movement","category":"Activism","month":9,"desc":"'Women, Life, Freedom' (Iran). The slogan of the protest movement following the death of Jina Mahsa Amini has become a symbol of feminist revolution worldwide.","link":""},{"year":2022,"title":"Beyoncé Releases 'Renaissance'","category":"Music","month":7,"desc":"Beyoncé releases 'Renaissance'. The album celebrates queer, Black club culture and self-empowerment as a political statement.","link":""},{"year":2022,"title":"First Female Crash Test Dummy Developed","category":"Design","month":10,"desc":"Eva, the first »female« Crashtest Dummy was developed by Swedish scientist Astrid Linder.","link":""},{"year":2022,"title":"Overturning of Roe v. Wade in the US","category":"International","month":6,"desc":"Roe v. Wade is overturned, reshaping the reproductive-rights landscape.","link":""},{"year":2023,"title":"Abolition of Ban on Blood Donation for MSM and Trans* Persons","category":"Germany","month":3,"desc":"Abolition of the ban on blood donation for men who have sex with men and for trans* persons.","link":""},{"year":2023,"title":"'The F*Word – Guerrilla Girls' Hamburg Exhibition","category":"Exhibition","month":2,"desc":"Exhibition: The F*Word – Guerrilla Girls and feminist graphic design, MK&G Hamburg 02–09/2023","link":"https://www.mkg-hamburg.de/ausstellungen/the-"},{"year":2023,"title":"Publication of 'The Patriarchy of Things' by Rebecca Endler","category":"Book","month":1,"desc":"Rebecca Endler's book 'The Patriarchy of Things – Why the World Doesn't Suit Women' is published. The design of our environment has been shaped largely by male figures. In 'The Patriarchy of Things', Rebecca Endler examines the male-centred design that is omnipresent. She also highlights the …","link":""},{"year":2023,"title":"Nanna Ditzel Centenary Exhibition","category":"Exhibition","month":9,"desc":"»Nanna Ditzel – Taking Design to New Heights«, Trapholt, Kolding. In celebration of the 100th anniversary of Nanna Ditzel's birth, Trapholt has been presenting the captivating exhibition. She was one of the most important representatives of Danish design.","link":""},{"year":2023,"title":"Publication of 'HerStories in Graphic Design'","category":"Book","month":3,"desc":"The book 'HerStories in Graphic Design – Dialogues, Continuities, Empowerment: Women Graphic Designers from 1880 to the Present' by Dr Gerda Breuer is published by Jovis Verlag. Designed by Katja Lis, Frankfurt.","link":"https://www.jovis.de/de/book/9783868597738"},{"year":2023,"title":"Publication of 'Feminist Designer' by Alison Place","category":"Book","month":9,"desc":"Alison Place publishes »Feminist Designer: On the Personal and the Political In Design« at MIT Press. Feminist Designer brings together a constellation of voices and perspectives to examine the intersection of design and feminist theory.","link":""},{"year":2023,"title":"Greta Gerwig's 'Barbie' Movie Becomes Global Phenomenon","category":"Media","month":7,"desc":"Greta Gerwig's Barbie film is a global hit. The movie brings feminist themes and gender criticism into the mainstream – in a way that is at once ironic, pink and pop-cultural.","link":""},{"year":2023,"title":"Iris van Herpen 'Sculpting the Senses' Exhibition","category":"Exhibition","month":11,"desc":"Iris van Herpen – Sculpting the Senses, Musée des Arts Décoratifs, Paris.","link":""},{"year":2024,"title":"Unadjusted Gender Pay Gap in Germany","category":"Economics","month":4,"desc":"The unadjusted gender pay gap (unbereinigte Gender Pay Gap) stood at 16% in 2024. In the western federal states and Berlin, it stood at 17%, whilst in the eastern federal states it was significantly lower, at 5%.","link":""},{"year":2024,"title":"Enactment of the Self-Determination Act in Germany","category":"Germany","month":4,"desc":"The \"Self-Determination Act\" comes into force. It enables trans*, inter*, and non-binary persons to change their gender entry by simply submitting a declaration to the registry office.","link":""},{"year":2024,"title":"'Anti-feminism – A Political Agenda' Exhibition","category":"Exhibition","month":6,"desc":"'Anti-feminism – A Political Agenda' exhibition at NS Doc in Cologne.","link":"https://www.spotlight-antifeminismus.de/antifeminismus"},{"year":2024,"title":"Berlin Medical Association Gender Medicine Initiative","category":"Germany","month":3,"desc":"Women are often disadvantaged in medical research and therapy. The Berlin Medical Association is drawing attention to this issue on International Women's Day on March 8. It is calling for gender-specific topics to be included in the human medicine curriculum on a mandatory basis.","link":"https://www.aekb.de/aktuelles/detail/gendermedizin-im-medizinstudium-verankern"},{"year":2024,"title":"WHO Recognizes Menstrual Health as a Human Right","category":"International","month":8,"desc":"WHO finally acknowledged menstrual health as a fundamental human right.","link":"https://www.who.int/europe/news/item/15-08-2024-menstrual-health-is-a-fundamental-human-right"},{"year":2024,"title":"Charlie Singer-Fischer Wins Wilhelm Braun-Feldweg Prize","category":"Design","month":11,"desc":"Charlie Singer-Fischer has been awarded the Wilhelm Braun-Feldweg Prize for Design-Critical Texts 2024 for her work \"*Between the Lines. AI – Brave New Future?*\". In her text, she explores the extent to which interaction with artificial intelligence is changing our communication and what role …","link":""},{"year":2024,"title":"'Key Operators: Weaving and Coding' Exhibition","category":"Exhibition","month":9,"desc":"The exhibition 'Key Operators: Weaving and Coding as Means of Feminist Historiography' focuses on the link between women's labour and technological progress. The systems inherent in weaving and programming serve as a starting point for developing alternative perspectives on gender and labour.","link":""},{"year":2024,"title":"Mass Paris Protest Against Violence Toward Women","category":"Activism","month":11,"desc":"Paris Protest: In the wake of the Pelicot trial, more than 80,000 people demonstrated in Paris against violence toward women.","link":""},{"year":2025,"title":"'SEX NOW' Exhibition at NRW-Forum Düsseldorf","category":"Exhibition","month":9,"desc":"The exhibition »SEX NOW« is an exhibition that explores sexuality, the body, and desire across ten themed rooms featuring objects, ranging from latex fashion to photography to sex toys. It examines historical shifts in attitudes toward sexuality alongside current debates on diversity …","link":"https://www.nrw-forum.de/presse/sex-now"},{"year":2025,"title":"Maria Corina Machado Awarded Nobel Peace Prize","category":"Activism","month":10,"desc":"The Nobel Peace Prize has been awarded to Maria Corina Machado for her 'tireless commitment' to democratic rights.","link":""},{"year":2025,"title":"'GIRLS' Exhibition in Antwerp","category":"Exhibition","month":9,"desc":"The exhibition GIRLS, Antwerp in Belgium, is dedicated to the beauty and complexity of girlhood and the emotional journey into adulthood, exploring how girlhood is portrayed, remembered, and how the concept of \"girl\" continues to shape visual culture and fashion.","link":"https://www.momu.be/de/exhibition"},{"year":2025,"title":"Publication of 'Witches, Bitches, It-Girls' by Rebekka Endler","category":"Book","month":5,"desc":"Witches, Bitches, It-Girls – How Patriarchal Myths Still Shape Us Today' by Rebekka Endler (to be published by Rowohlt Verlag in 2025). Patriarchy is no myth. In her new book, bestselling author Rebekka Endler sets out to explore the roots of patriarchy and examines which misogynistic myths …","link":"https://www.rowohlt.de/buch/rebekka-endler-witches-bitches-it-girls-9783498004097"},{"year":2025,"title":"'Adolescence' Show Sparks UK National Debate","category":"Media","month":4,"desc":"The show 'Adolescence' has sparked a national debate in the UK. The Prime Minister intervened, stating that the show should be screened in schools to educate children and young people and raise awareness about the realities of harmful online social media and misogynistic hate crime.","link":"https://blogs.uwe.ac.uk/research-external-engagement/the-use-of-tv-drama-adolescence-in-schools-why-simple-solutions-to-complex-problems-dont-work/"},{"year":2025,"title":"Gisèle Pelicot to Receive the Légion d'honneur","category":"International","month":7,"desc":"Gisèle Pelicot is to receive the Légion d'honneur. After years of sexualised violence, during which she was drugged and abused by her husband and subjected to rape by dozens of strangers, Gisèle Pelicot is to be honoured with France's highest civilian award – as a symbol of societal change in the …","link":""},{"year":2025,"title":"Production of 'un-trouble: 99 Design Perspectives'","category":"Book","month":11,"desc":"The book »un-trouble: 99 Design Perspectives« is produced by Prof. Iris Utikal and a team of students to explore 30 years of gender and diversity in design at KISD.","link":""},{"year":2025,"title":"Publication of 'Who's Afraid of Gender?' by Judith Butler","category":"Book","month":3,"desc":"With her new book »Who's Afraid of Gender?«, philosopher Judith Butler publishes a new book addressing the global backlash against gender studies and feminist movements, calling for renewed solidarity and resistance against anti-gender ideologies.","link":""},{"year":2025,"title":"'Making Trouble' Guerrilla Girls Retrospective","category":"Activism","month":3,"desc":"With »Making Trouble«, the Guerrilla Girls present a major retrospective at the National Museum of Women in the Arts, Washington, D.C. The exhibition traces four decades of feminist activism through bold graphics, humor, and sharp institutional critique, revealing how the anonymous collective …","link":""}];
+
+/* ---------------- KISD thesis projects per year, 1995-2025 (sum = 507) ---------------- */
+const thesisPerYear = [0,6,4,8,8,19,16,28,17,12,15,20,22,23,18,16,13,13,23,18,22,8,5,5,18,15,27,20,25,32,31];
+const THESIS_YEAR0 = 1995;
+
+/* ---------------- colour scheme: Deep Plum (from the poster) ---------------- */
+const THEME = { id:"plum", name:"方案 3 · Deep Plum", desc:"深梅紫夜色底，亮色圓點",
+  bg:"#2E1547", band:"#3C2060", grid:"#55337E", gridStrong:"#6B4699",
+  ink:"#F3E9FF", muted:"#C9B3E8", faint:"#8F77B3", title:"#FF8A00",
+  brush:"#3EC95C", thesis:"#FF9E00", dotStroke:"#2E1547",
+  palette:["#C33DF2","#FF4B2E","#FF9E00","#FFD23F","#FF6FB0","#B9A3E6","#F2DFDB","#21D0B2","#6FD3FF","#E0FF6B","#FF8A70","#FFFFFF","#5B7FC7","#D9A937","#E86FA0","#8ADAD0","#B23A48","#F6C7A8"] };
+
+/* ---------------- SVG builder (themed) ---------------- */
+function timelineSVG(events, T, opts = {}) {
+  const YEARS = events.map(e => e.year);
+  const YEAR0 = opts.year0 ?? Math.min(...YEARS);
+  const YEAR1 = opts.year1 ?? Math.max(...YEARS);
+  const NY = YEAR1 - YEAR0 + 1;
+
+  const W = 1500, CX = W / 2, CY = 812, H = CY + 1;   // merged poster: svg ends at the shared baseline
+  const A0 = -Math.PI / 2, DA = Math.PI / NY;
+  const R_M0 = 112, R_M1 = 460, BAND = (R_M1 - R_M0) / 12;
+  const R_CHART = [516, 606];        // inner brush ring: events per year
+  const R_CHART2 = [622, 712];       // outer brush ring: KISD thesis projects per year
+  const DOT = 5.4;
+  const MON3 = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const MONF = ["January","February","March","April","May","June","July","August",
+                "September","October","November","December"];
+
+  const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+                            .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  // categories & colours (sorted by frequency)
+  const counts = new Map();
+  for (const e of events) counts.set(e.category, (counts.get(e.category) || 0) + 1);
+  const cats = [...counts.entries()]
+    .map(([key, n]) => ({ key, n }))
+    .sort((a, b) => b.n - a.n || a.key.localeCompare(b.key));
+  const color = new Map();
+  let pi = 0;
+  for (const c of cats) color.set(c.key, T.palette[pi++ % T.palette.length]);
+  const label = k => (k === "???" ? "Uncategorized" : k);
+
+  const aYear = y => A0 + (y - YEAR0 + 0.5) * DA;
+  const pt = (a, r) => [CX + r * Math.sin(a), CY - r * Math.cos(a)];
+  const semiArc = r => {
+    const [x0, y0] = pt(A0, r), [x1, y1] = pt(A0 + Math.PI, r);
+    return `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`;
+  };
+  const ringBand = (r0, r1) => {
+    const [ax, ay] = pt(A0, r1), [bx, by] = pt(A0 + Math.PI, r1);
+    const [cx2, cy2] = pt(A0 + Math.PI, r0), [dx, dy] = pt(A0, r0);
+    return `M${ax},${ay} A${r1},${r1} 0 0 1 ${bx},${by} L${cx2},${cy2} A${r0},${r0} 0 0 0 ${dx},${dy} Z`;
+  };
+
+  let s = [];
+  s.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="'Barlow',system-ui,sans-serif" style="max-width:100%;height:auto;background:${T.bg}">`);
+
+  // brush filter for the outer line chart (hand-painted look)
+  s.push(`<defs>
+    <filter id="brush-${T.id}" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.35" numOctaves="4" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9"/>
+    </filter>
+    <filter id="brush2-${T.id}" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06 0.5" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+    </filter>
+  </defs>`);
+
+  // grid: alternating month bands + ring lines + year spokes (no N/A ring)
+  for (let i = 0; i < 12; i += 2)
+    s.push(`<path d="${ringBand(R_M0 + i * BAND, R_M0 + (i + 1) * BAND)}" fill="${T.band}"/>`);
+  for (let i = 0; i <= 12; i++)
+    s.push(`<path d="${semiArc(R_M0 + i * BAND)}" fill="none" stroke="${T.grid}" stroke-width="${i===0||i===12?1.2:0.7}"/>`);
+  for (let i = 0; i <= NY; i++) {
+    const a = A0 + i * DA, [x1, y1] = pt(a, R_M0), [x2, y2] = pt(a, R_M1);
+    s.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${T.grid}" stroke-width="0.7"/>`);
+  }
+  s.push(`<line x1="${CX - R_CHART2[1]}" y1="${CY}" x2="${CX + R_CHART2[1]}" y2="${CY}" stroke="${T.gridStrong}" stroke-width="1"/>`);
+
+  // month labels (left baseline)
+  MON3.forEach((m, i) => {
+    const r = R_M0 + (i + 0.5) * BAND;
+    s.push(`<text x="${CX - r}" y="${CY - 6}" text-anchor="middle" font-size="10.5" letter-spacing="0.06em" fill="${T.muted}">${m}</text>`);
+  });
+  s.push(`<text x="24" y="216" font-size="11" font-style="italic" fill="${T.muted}">Rings = month of the event &#183; Sectors = year</text>`);
+
+  // year labels around the rim
+  for (let y = YEAR0; y <= YEAR1; y++) {
+    const a = aYear(y), big = y % 5 === 0;
+    const [x, yy] = pt(a, R_M1 + 12);
+    const rot = a * 180 / Math.PI + (a > 0 ? 90 : -90);
+    s.push(`<text transform="translate(${x.toFixed(1)},${yy.toFixed(1)}) rotate(${rot.toFixed(1)})" text-anchor="${a > 0 ? "start" : "end"}" dominant-baseline="middle" font-size="${big ? 13 : 9.5}" font-weight="${big ? 700 : 400}" fill="${big ? T.ink : T.muted}">${y}</text>`);
+  }
+
+  // outer radial line chart: events per year — GREEN BRUSH STROKE
+  const perYear = new Map();
+  for (const e of events) perYear.set(e.year, (perYear.get(e.year) || 0) + 1);
+  const maxN = Math.max(...perYear.values());
+  const rN = n => R_CHART[0] + (n / maxN) * (R_CHART[1] - R_CHART[0]);
+  for (const t of [0, 4, 8, maxN]) {
+    s.push(`<path d="${semiArc(rN(t))}" fill="none" stroke="${T.grid}" stroke-width="0.6"${t ? ' stroke-dasharray="2,3"' : ""}/>`);
+    s.push(`<text x="${CX + rN(t)}" y="${CY - 4}" text-anchor="middle" font-size="9" fill="${T.faint}">${t}</text>`);
+    s.push(`<text x="${CX - rN(t)}" y="${CY - 4}" text-anchor="middle" font-size="9" fill="${T.faint}">${t}</text>`);
+  }
+  let line = "";
+  for (let y = YEAR0; y <= YEAR1; y++) {
+    const [x, yy] = pt(aYear(y), rN(perYear.get(y) || 0));
+    line += (y === YEAR0 ? "M" : "L") + x.toFixed(1) + "," + yy.toFixed(1);
+  }
+  let area;
+  {
+    const [bx, by] = pt(aYear(YEAR1), R_CHART[0]);
+    const [ex, ey] = pt(aYear(YEAR0), R_CHART[0]);
+    area = line + `L${bx.toFixed(1)},${by.toFixed(1)} A${R_CHART[0]},${R_CHART[0]} 0 0 0 ${ex.toFixed(1)},${ey.toFixed(1)} Z`;
+  }
+  // layered strokes through a turbulence filter = dry-brush marker look
+  s.push(`<g filter="url(#brush-${T.id})">
+    <path d="${area}" fill="${T.brush}" fill-opacity="0.14"/>
+    <path d="${line}" fill="none" stroke="${T.brush}" stroke-width="7.5" stroke-opacity="0.92" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>`);
+  s.push(`<g filter="url(#brush2-${T.id})">
+    <path d="${line}" fill="none" stroke="${T.brush}" stroke-width="3" stroke-opacity="0.55" stroke-linecap="round" stroke-dasharray="16 6" transform="translate(1.6,-1.2)"/>
+    <path d="${line}" fill="none" stroke="${T.brush}" stroke-width="1.6" stroke-opacity="0.45" stroke-linecap="round" stroke-dasharray="4 10" transform="translate(-1.2,1.4)"/>
+  </g>`);
+  // outer radial line chart: KISD thesis projects per year — ORANGE BRUSH (own scale)
+  const thesisOf = y => thesisPerYear[y - THESIS_YEAR0] ?? 0;
+  const thesisTotal = thesisPerYear.reduce((a, b) => a + b, 0);
+  const maxT = Math.max(...thesisPerYear);
+  const rT = n => R_CHART2[0] + (n / maxT) * (R_CHART2[1] - R_CHART2[0]);
+  for (const t of [0, 16, maxT]) {
+    s.push(`<path d="${semiArc(rT(t))}" fill="none" stroke="${T.grid}" stroke-width="0.6"${t ? ' stroke-dasharray="2,3"' : ""}/>`);
+    s.push(`<text x="${CX + rT(t)}" y="${CY - 4}" text-anchor="middle" font-size="9" fill="${T.thesis}" fill-opacity="0.85">${t}</text>`);
+    s.push(`<text x="${CX - rT(t)}" y="${CY - 4}" text-anchor="middle" font-size="9" fill="${T.thesis}" fill-opacity="0.85">${t}</text>`);
+  }
+  let lineT = "";
+  for (let y = YEAR0; y <= YEAR1; y++) {
+    const [x, yy] = pt(aYear(y), rT(thesisOf(y)));
+    lineT += (y === YEAR0 ? "M" : "L") + x.toFixed(1) + "," + yy.toFixed(1);
+  }
+  let areaT;
+  {
+    const [bx, by] = pt(aYear(YEAR1), R_CHART2[0]);
+    const [ex, ey] = pt(aYear(YEAR0), R_CHART2[0]);
+    areaT = lineT + `L${bx.toFixed(1)},${by.toFixed(1)} A${R_CHART2[0]},${R_CHART2[0]} 0 0 0 ${ex.toFixed(1)},${ey.toFixed(1)} Z`;
+  }
+  s.push(`<g filter="url(#brush-${T.id})">
+    <path d="${areaT}" fill="${T.thesis}" fill-opacity="0.14"/>
+    <path d="${lineT}" fill="none" stroke="${T.thesis}" stroke-width="7.5" stroke-opacity="0.92" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>`);
+  s.push(`<g filter="url(#brush2-${T.id})">
+    <path d="${lineT}" fill="none" stroke="${T.thesis}" stroke-width="3" stroke-opacity="0.55" stroke-linecap="round" stroke-dasharray="16 6" transform="translate(1.6,-1.2)"/>
+    <path d="${lineT}" fill="none" stroke="${T.thesis}" stroke-width="1.6" stroke-opacity="0.45" stroke-linecap="round" stroke-dasharray="4 10" transform="translate(-1.2,1.4)"/>
+  </g>`);
+
+  // centre: 172 events + 507 thesis projects = 679
+  const grand = events.length + thesisTotal;
+  s.push(`<text x="${CX}" y="${CY - 58}" text-anchor="middle" font-size="38" font-weight="700" fill="${T.ink}">${grand}</text>`);
+  s.push(`<text x="${CX}" y="${CY - 38}" text-anchor="middle" font-size="11" font-weight="600">` +
+         `<tspan fill="${T.brush}">${events.length} events</tspan>` +
+         `<tspan fill="${T.muted}"> + </tspan>` +
+         `<tspan fill="${T.thesis}">${thesisTotal} KISD thesis projects</tspan>` +
+         `<tspan fill="${T.muted}"> = ${grand}</tspan></text>`);
+  s.push(`<text x="${CX}" y="${CY - 22}" text-anchor="middle" font-size="10" fill="${T.muted}">${YEAR0}&#8211;${YEAR1}</text>`);
+
+  // ring keys, under the right legend column
+  s.push(`<text x="${W - 262}" y="216" font-size="11" font-style="italic" fill="${T.brush}">Inner brush line = events per year</text>`);
+  s.push(`<text x="${W - 262}" y="232" font-size="11" font-style="italic" fill="${T.thesis}">Outer brush line = KISD thesis projects per year</text>`);
+
+  // dots: same year+month packed side by side, never overlapping
+  const cells = new Map();
+  for (const e of events) {
+    if (!e.month) continue;
+    const k = e.year + "|" + e.month;
+    (cells.get(k) || cells.set(k, []).get(k)).push(e);
+  }
+  const dotsSvg = [];
+  for (const [key, list] of cells) {
+    const [ys, ms] = key.split("|");
+    const a = aYear(+ys);
+    const rc = R_M0 + (+ms - 1 + 0.5) * BAND;
+    const spacing = DOT * 2 + 2.6;
+    let perRow = Math.max(1, Math.floor((DA * rc * 0.82) / spacing));
+    let rows = Math.ceil(list.length / perRow);
+    if (rows > 2) { rows = 2; perRow = Math.ceil(list.length / 2); }
+    list.forEach((e, i) => {
+      const row = Math.floor(i / perRow), inRow = i % perRow;
+      const nInRow = Math.min(perRow, list.length - row * perRow);
+      const da = (inRow - (nInRow - 1) / 2) * (spacing / rc);
+      const dr = rows === 1 ? 0 : (row === 0 ? -BAND * 0.22 : BAND * 0.22);
+      const [x, yy] = pt(a + da, rc + dr);
+      const when = (e.month ? MONF[e.month - 1] : "month unknown") + " " + e.year;
+      dotsSvg.push(
+        `<circle class="ev" data-cat="${esc(e.category)}" data-link="${esc(e.link || "")}" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${DOT}" fill="${color.get(e.category)}" stroke="${T.dotStroke}" stroke-width="1.2">` +
+        `<title>${esc(e.title)}\n${esc(label(e.category))} &#183; ${when}\n\n${esc(e.desc || "")}</title></circle>`);
+    });
+  }
+  s.push(`<g style="cursor:pointer">${dotsSvg.join("")}</g>`);
+
+  // legend (two columns tucked into the page corners)
+  const half = Math.ceil(cats.length / 2);
+  const legendCol = (items, x, y) => {
+    let out = `<g transform="translate(${x},${y})" font-size="12.5">`;
+    items.forEach((c, i) => {
+      out += `<g class="lg" data-cat="${esc(c.key)}" transform="translate(0,${i * 21})" style="cursor:pointer">` +
+             `<rect x="-8" y="-14" width="240" height="20" fill="transparent"/>` +
+             `<circle r="6" cy="-4" fill="${color.get(c.key)}" stroke="${T.dotStroke}" stroke-width="1"/>` +
+             `<text x="14" fill="${T.ink}">${esc(label(c.key))}</text>` +
+             `<text x="226" text-anchor="end" fill="${T.faint}">${c.n}</text></g>`;
+    });
+    return out + "</g>";
+  };
+  s.push(legendCol(cats.slice(0, half), 24, 42));          // top-left corner
+  s.push(legendCol(cats.slice(half), W - 262, 42));        // top-right corner
+
+  // title block
+  s.push(`<text x="${CX}" y="44" text-anchor="middle" font-family="'Barlow Condensed','Barlow',sans-serif" font-size="42" font-weight="700" fill="${T.title}">Time Traces Trouble</text>`);
+  s.push(`<text x="${CX}" y="70" text-anchor="middle" font-size="15.5" font-weight="600" fill="${T.ink}">30 Years of Gender &amp; Diversity in Design @KISD in the Mirror of Societal Changes</text>`);
+  s.push(`<text x="${CX}" y="90" text-anchor="middle" font-size="11" fill="${T.muted}">${events.length} events, ${YEAR0}&#8211;${YEAR1} &#183; one dot per event &#183; hover a dot for details, tap/click to pin it and open the source link &#183; legend filters</text>`);
+
+  s.push(`</svg>`);
+  return s.join("\n");
+}
+
+
+/* ---------------- lower semicircle (arc-set text) ---------------- */
+function lowerHalfSVG(events, makeMeasure) {
+  const W = 1684, CX = W / 2, CY = 30;      // diameter (baseline) at the top; 1684 pt = 594 mm (A1 width)
+  const R_CUT = 799.3;                      // cut line: 564 mm circle on A1 = same diameter as the chart ring printed at A1
+  const H = CY + R_CUT + 24;
+
+  const T_IN = 40, T_OUT = R_CUT - 9;       // radial range of the text arcs
+  const T_MARGIN = 0.01;                    // near-zero angular margin (rad)
+  const LINE_H = 1.55;                      // arc spacing, multiples of font size
+  const FS_MIN = 6, FS_MAX = 13;            // font-size search range (pt)
+  const BADGE_PAD = 1.6;                    // badge radius beyond the year text (pt)
+
+  const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+                            .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  // ----- real text metrics (canvas). Falls back to an estimate off-browser --
+  const FAMILY = "'Barlow',system-ui,sans-serif";
+  const measure = makeMeasure ? makeMeasure(FAMILY) : (() => {
+    const ctx = document.createElement("canvas").getContext("2d");
+    return (txt, fs, weight) => {
+      ctx.font = `${weight} ${fs}px ${FAMILY}`;
+      return ctx.measureText(txt).width;
+    };
+  })();
+
+  // ----- categories & colours (identical to the chart on the upper half) ----
+  const counts = new Map();
+  for (const e of events) counts.set(e.category, (counts.get(e.category) || 0) + 1);
+  const cats = [...counts.entries()]
+    .map(([key, n]) => ({ key, n }))
+    .sort((a, b) => b.n - a.n || a.key.localeCompare(b.key));
+  const PALETTE = ["#C33DF2","#FF4B2E","#FF9E00","#FFD23F","#FF6FB0","#B9A3E6",
+                   "#F2DFDB","#21D0B2","#6FD3FF","#E0FF6B","#FF8A70","#FFFFFF",
+                   "#5B7FC7","#D9A937","#E86FA0","#8ADAD0","#B23A48","#F6C7A8"];
+  const color = new Map();
+  let pi = 0;
+  for (const c of cats) color.set(c.key, PALETTE[pi++ % PALETTE.length]);
+  // year digits switch to dark plum on light splashes, white on dark ones
+  const lum = h => { const n = parseInt(h.slice(1), 16); return 0.299*(n>>16&255) + 0.587*(n>>8&255) + 0.114*(n&255); };
+  const yrFill = h => lum(h) > 150 ? "#2E1547" : "#FFFFFF";
+
+  // ----- summaries, trimmed at a sentence/word break -----
+  const shorten = (t, sumMax) => {
+    t = String(t || "").replace(/\s+/g, " ").trim();
+    if (t.length <= sumMax) return t;
+    const dot = t.slice(0, sumMax).lastIndexOf(". ");
+    if (dot > 40) return t.slice(0, dot + 1);
+    const sp = t.lastIndexOf(" ", sumMax);
+    return t.slice(0, sp > 0 ? sp : sumMax) + " \u2026";
+  };
+
+  // ----- word tokens; width is measured at 1pt and scaled by font size -----
+  // cls: yr = year badge (category-coloured dot underneath), ti = title, su = summary
+  const STYLE = { yr: [700, 1], ti: [600, 1], su: [400, 1] };
+  const sortedEv = [...events].sort((a, b) => a.year - b.year || (a.month ?? 13) - (b.month ?? 13));
+  const buildTokens = sumMax => {
+    const tok = [];
+    const pushWords = (text, cls, col) => {
+      const [wt, sc] = STYLE[cls];
+      for (const wd of String(text).split(" ")) if (wd)
+        tok.push({ t: wd, cls, col, u: measure(wd, 100, wt) / 100 * sc }); // width per 1pt of FS
+    };
+    for (const e of sortedEv) {
+      pushWords(String(e.year), "yr", color.get(e.category)); // one coloured badge per event
+      pushWords(e.title + ".", "ti");
+      pushWords(shorten(e.desc, sumMax), "su");
+    }
+    return tok;
+  };
+
+  // ----- fitting: greedy fill of the arcs with measured widths -----
+  const arcRadii = fs => { const g = fs * LINE_H, rr = []; for (let r = T_IN; r <= T_OUT; r += g) rr.push(r); return rr; };
+  const layout = (tok, fs) => {
+    const sp = measure(" ", 100, 400) / 100 * fs;   // natural space width
+    const lines = []; let i = 0;
+    for (const r of arcRadii(fs)) {
+      if (i >= tok.length) break;
+      const L = (Math.PI - 2 * T_MARGIN) * r;       // usable arc length
+      let used = 0; const line = [];
+      while (i < tok.length) {
+        const w = tok[i].u * fs + (tok[i].cls === "yr" ? 2 * BADGE_PAD : 0);
+        const need = line.length ? sp + w : w;
+        if (used + need > L) break;
+        used += need; line.push(tok[i++]);
+      }
+      if (line.length) lines.push({ r, line, used, L, sp });
+    }
+    return { lines, placed: i, total: tok.length };
+  };
+
+  // largest FS >= FS_MIN that places everything; else shorten the summaries
+  let SUM_MAX = 160, tok = buildTokens(SUM_MAX), FS = FS_MAX, res;
+  const fits = fs => layout(tok, fs).placed >= tok.length;
+  while (FS > FS_MIN && !fits(FS)) FS = +(FS - 0.1).toFixed(1);
+  while (SUM_MAX > 30 && !fits(FS_MIN)) { SUM_MAX -= 10; tok = buildTokens(SUM_MAX); }
+  if (FS < FS_MIN) FS = FS_MIN;
+  res = layout(tok, FS);
+
+  // ----- smile-shaped arc: left -> bottom -> right (text stays upright) -----
+  const smile = (r, id) => {
+    const p = phi => [CX + r * Math.cos(phi), CY + r * Math.sin(phi)];
+    const [x0, y0] = p(Math.PI - T_MARGIN), [x1, y1] = p(T_MARGIN);
+    return `<path id="${id}" d="M${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0 0 ${x1.toFixed(2)},${y1.toFixed(2)}" fill="none"/>`;
+  };
+
+  let s = [];
+  s.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${CY} ${W} ${H - CY}" font-family="${FAMILY.replace(/"/g,"'")}" style="max-width:100%;height:auto;background:#2E1547">`);
+
+  // ----- render: per-word offsets => no overlap; justified => no right gap --
+  // Year badges: one of four ink-splash silhouettes (traced from the supplied
+  // artwork) sits underneath each year, in the category colour. Each splash is
+  // normalised so its solid body always covers the digits (box x±1.12, y±0.45
+  // in badge units); the spikes reach further out and may overlap neighbouring
+  // rows (intentional). Shape choice, tilt and mirroring vary badge by badge
+  // with no regular pattern; badges are drawn on a layer beneath the text.
+  const SPLASH = ["M0.58,1.68L0.43,1.31L0.30,1.08L0.22,0.97L0.19,0.94L0.12,0.93L0.09,0.96L0.06,1.05L0.04,1.17L0.03,1.38L0.01,1.19L-0.04,0.97L-0.11,0.88L-0.18,0.87L-0.21,0.89L-0.30,0.98L-0.37,1.07L-0.50,1.31L-0.54,1.40L-0.55,1.38L-0.50,1.20L-0.47,1.05L-0.47,0.87L-0.49,0.81L-0.53,0.75L-0.59,0.72L-0.71,0.72L-0.78,0.74L-0.97,0.82L-1.07,0.88L-1.06,0.86L-0.98,0.80L-0.87,0.69L-0.84,0.64L-0.85,0.60L-0.95,0.58L-1.26,0.62L-1.59,0.70L-1.44,0.64L-1.29,0.56L-1.20,0.48L-1.18,0.41L-1.23,0.37L-1.36,0.32L-1.60,0.30L-1.76,0.31L-1.81,0.30L-1.63,0.28L-1.44,0.24L-1.38,0.21L-1.36,0.18L-1.38,0.16L-1.47,0.12L-1.68,0.09L-2.30,0.08L-1.66,0.04L-1.49,0.00L-1.40,-0.04L-1.39,-0.06L-1.41,-0.08L-1.51,-0.12L-1.72,-0.15L-1.92,-0.16L-1.63,-0.17L-1.44,-0.20L-1.33,-0.24L-1.28,-0.29L-1.28,-0.31L-1.31,-0.36L-1.40,-0.42L-1.59,-0.49L-1.83,-0.54L-1.80,-0.55L-1.37,-0.49L-1.16,-0.48L-1.04,-0.48L-0.98,-0.50L-0.97,-0.51L-0.97,-0.55L-1.08,-0.64L-1.25,-0.75L-1.10,-0.70L-0.89,-0.64L-0.76,-0.63L-0.67,-0.66L-0.60,-0.74L-0.60,-0.89L-0.66,-1.07L-0.77,-1.30L-0.76,-1.31L-0.66,-1.18L-0.53,-1.02L-0.40,-0.89L-0.28,-0.82L-0.20,-0.82L-0.17,-0.83L-0.11,-0.93L-0.07,-1.08L-0.06,-1.36L-0.04,-1.15L-0.00,-1.00L0.05,-0.90L0.11,-0.89L0.17,-0.91L0.23,-0.98L0.34,-1.14L0.46,-1.36L0.60,-1.67L0.60,-1.65L0.54,-1.45L0.51,-1.23L0.51,-1.01L0.53,-0.94L0.57,-0.90L0.66,-0.90L0.77,-0.96L0.90,-1.05L1.10,-1.23L0.99,-1.08L0.92,-0.95L0.90,-0.89L0.90,-0.84L0.94,-0.83L1.04,-0.87L1.21,-0.98L1.68,-1.38L1.42,-1.10L1.28,-0.91L1.22,-0.80L1.20,-0.70L1.21,-0.60L1.25,-0.55L1.27,-0.53L1.40,-0.50L1.54,-0.51L1.82,-0.59L1.83,-0.59L1.62,-0.49L1.45,-0.38L1.37,-0.29L1.36,-0.26L1.37,-0.21L1.39,-0.16L1.44,-0.13L1.60,-0.08L1.81,-0.05L2.30,-0.04L1.86,-0.01L1.63,0.03L1.44,0.10L1.36,0.17L1.35,0.25L1.40,0.32L1.43,0.36L1.58,0.45L1.79,0.54L1.77,0.55L1.55,0.49L1.41,0.47L1.26,0.50L1.21,0.54L1.18,0.60L1.16,0.68L1.17,0.73L1.23,0.92L1.34,1.09L1.58,1.38L1.23,1.05L1.11,0.94L0.97,0.86L0.91,0.83L0.87,0.83L0.86,0.85L0.87,0.92L0.93,1.05L1.04,1.22L1.03,1.23L0.96,1.14L0.76,0.97L0.63,0.91L0.59,0.91L0.56,0.93L0.52,0.98L0.51,1.06L0.51,1.24L0.53,1.45L0.59,1.66L0.58,1.68Z", "M0.95,1.59L0.71,1.17L0.60,1.01L0.50,0.91L0.47,0.92L0.47,1.05L0.54,1.35L0.40,1.07L0.32,0.95L0.21,0.86L0.12,0.86L0.03,0.94L-0.06,1.12L-0.15,1.39L-0.19,1.55L-0.18,1.00L-0.20,0.89L-0.24,0.82L-0.28,0.79L-0.36,0.79L-0.44,0.84L-0.61,1.01L-0.73,1.16L-0.74,1.15L-0.67,1.05L-0.58,0.83L-0.58,0.76L-0.62,0.74L-0.74,0.77L-1.06,0.97L-1.35,1.19L-1.36,1.18L-1.10,0.92L-1.05,0.85L-1.02,0.76L-1.04,0.69L-1.16,0.66L-1.36,0.68L-1.59,0.75L-1.85,0.85L-1.86,0.83L-1.62,0.72L-1.41,0.61L-1.36,0.54L-1.37,0.52L-1.43,0.52L-1.54,0.53L-1.92,0.61L-1.48,0.47L-1.43,0.43L-1.59,0.44L-2.07,0.54L-2.10,0.53L-1.62,0.41L-1.48,0.35L-1.44,0.31L-1.64,0.29L-1.99,0.33L-2.04,0.33L-1.58,0.24L-1.47,0.20L-1.42,0.16L-1.51,0.13L-2.17,0.14L-1.74,0.11L-1.44,0.06L-1.39,0.03L-1.40,0.01L-1.90,-0.01L-1.51,-0.03L-1.39,-0.06L-1.33,-0.09L-1.37,-0.11L-1.53,-0.14L-2.08,-0.18L-1.38,-0.19L-1.28,-0.22L-1.29,-0.26L-1.36,-0.28L-1.72,-0.34L-1.66,-0.35L-1.39,-0.33L-1.23,-0.34L-1.22,-0.36L-1.26,-0.38L-1.46,-0.44L-1.75,-0.49L-1.70,-0.50L-1.36,-0.46L-1.16,-0.48L-1.14,-0.51L-1.22,-0.58L-1.49,-0.68L-1.47,-0.69L-1.13,-0.61L-1.07,-0.62L-1.25,-0.71L-1.48,-0.79L-1.43,-0.79L-1.12,-0.70L-1.02,-0.69L-1.10,-0.77L-1.36,-0.89L-1.34,-0.91L-1.11,-0.81L-0.91,-0.77L-0.89,-0.81L-0.92,-0.85L-1.18,-1.08L-0.94,-0.95L-0.81,-0.89L-0.70,-0.88L-0.68,-0.93L-0.75,-1.08L-0.90,-1.27L-0.89,-1.29L-0.51,-0.93L-0.43,-0.90L-0.41,-0.92L-0.41,-0.99L-0.48,-1.19L-0.53,-1.26L-0.52,-1.29L-0.46,-1.19L-0.29,-0.99L-0.19,-0.93L-0.09,-0.93L0.02,-1.02L0.09,-1.14L0.19,-1.42L0.22,-1.61L0.23,-1.19L0.25,-1.07L0.29,-1.00L0.33,-0.97L0.37,-0.97L0.43,-1.00L0.57,-1.15L0.71,-1.38L0.62,-1.09L0.62,-1.02L0.64,-1.00L0.69,-1.00L0.79,-1.07L0.96,-1.22L1.25,-1.56L1.26,-1.55L1.08,-1.27L1.02,-1.11L1.04,-1.01L1.05,-1.00L1.12,-0.99L1.27,-1.04L1.43,-1.14L1.74,-1.42L1.66,-1.32L1.67,-1.31L1.54,-1.21L1.40,-1.04L1.34,-0.92L1.38,-0.90L1.45,-0.92L1.88,-1.16L1.87,-1.14L1.49,-0.88L1.42,-0.80L1.61,-0.88L1.97,-1.10L2.02,-1.11L1.59,-0.82L1.52,-0.75L1.46,-0.68L1.46,-0.65L1.47,-0.64L1.51,-0.63L1.60,-0.65L1.98,-0.78L2.00,-0.77L1.57,-0.57L1.47,-0.49L1.46,-0.46L1.48,-0.44L1.60,-0.43L1.87,-0.46L2.07,-0.51L2.11,-0.50L1.70,-0.40L1.47,-0.32L1.45,-0.29L1.57,-0.28L1.88,-0.32L1.94,-0.31L1.58,-0.25L1.47,-0.21L1.43,-0.17L1.55,-0.13L2.17,-0.10L1.63,-0.09L1.49,-0.07L1.41,-0.03L1.44,0.00L1.53,0.03L1.88,0.09L1.79,0.09L1.67,0.07L1.40,0.08L1.38,0.10L1.43,0.13L1.58,0.19L1.94,0.29L1.90,0.30L1.81,0.27L1.48,0.22L1.37,0.23L1.35,0.25L1.40,0.31L1.63,0.44L1.77,0.49L1.78,0.51L1.45,0.41L1.36,0.39L1.30,0.42L1.31,0.47L1.42,0.58L1.82,0.87L1.77,0.86L1.36,0.63L1.24,0.59L1.21,0.61L1.22,0.65L1.35,0.81L1.60,1.02L1.59,1.03L1.28,0.81L1.15,0.76L1.10,0.77L1.08,0.79L1.08,0.88L1.13,0.99L1.40,1.37L1.40,1.39L0.96,0.89L1.01,0.99L1.23,1.27L1.23,1.29L1.00,1.04L0.89,0.96L0.81,0.93L0.78,0.96L0.78,1.09L0.84,1.32L0.94,1.52L0.95,1.59Z", "M0.53,1.73L0.47,1.60L0.38,1.48L0.29,1.40L0.15,1.34L0.08,1.32L-0.08,1.33L-0.17,1.38L-0.23,1.49L-0.25,1.38L-0.30,1.27L-0.38,1.13L-0.51,1.01L-0.62,0.97L-0.82,0.98L-0.94,1.00L-1.04,1.07L-1.05,1.06L-1.02,0.95L-1.03,0.84L-1.06,0.67L-1.16,0.46L-1.31,0.29L-1.43,0.18L-1.56,0.13L-1.71,0.12L-1.60,0.08L-1.53,0.02L-1.51,-0.04L-1.51,-0.11L-1.53,-0.19L-1.59,-0.29L-1.71,-0.41L-1.93,-0.54L-2.13,-0.62L-2.11,-0.63L-1.96,-0.59L-1.83,-0.58L-1.69,-0.61L-1.66,-0.64L-1.64,-0.67L-1.64,-0.74L-1.70,-0.85L-1.83,-0.97L-1.96,-1.06L-1.95,-1.06L-1.75,-0.97L-1.64,-0.95L-1.55,-0.96L-1.50,-1.01L-1.50,-1.07L-1.55,-1.19L-1.78,-1.46L-1.43,-1.23L-1.27,-1.18L-1.21,-1.18L-1.18,-1.19L-1.17,-1.21L-1.16,-1.25L-1.18,-1.34L-1.27,-1.46L-1.26,-1.47L-1.12,-1.34L-1.02,-1.28L-0.95,-1.26L-0.87,-1.27L-0.81,-1.31L-0.77,-1.38L-0.78,-1.51L-0.84,-1.67L-0.84,-1.69L-0.73,-1.53L-0.62,-1.43L-0.50,-1.36L-0.37,-1.32L-0.23,-1.30L-0.08,-1.33L-0.02,-1.36L0.03,-1.41L0.06,-1.50L0.07,-1.39L0.12,-1.27L0.19,-1.19L0.31,-1.18L0.39,-1.21L0.50,-1.28L0.59,-1.38L0.60,-1.36L0.57,-1.26L0.61,-1.13L0.66,-1.00L0.75,-0.91L0.91,-0.83L1.11,-0.79L1.27,-0.80L1.20,-0.75L1.17,-0.67L1.18,-0.59L1.23,-0.51L1.35,-0.40L1.44,-0.36L1.61,-0.32L1.78,-0.32L1.63,-0.29L1.51,-0.22L1.48,-0.15L1.49,-0.06L1.53,0.01L1.64,0.09L1.77,0.14L1.92,0.16L1.69,0.18L1.64,0.22L1.62,0.24L1.62,0.29L1.68,0.37L1.81,0.46L1.98,0.54L2.13,0.59L2.11,0.60L1.84,0.54L1.67,0.56L1.65,0.61L1.71,0.67L1.93,0.78L1.91,0.79L1.86,0.76L1.68,0.73L1.61,0.72L1.52,0.75L1.50,0.79L1.52,0.84L1.71,1.01L1.40,0.87L1.28,0.84L1.25,0.85L1.24,0.87L1.33,0.97L1.20,0.91L1.12,0.91L1.07,0.94L1.04,0.99L1.04,1.08L1.08,1.18L1.16,1.29L1.15,1.30L0.97,1.15L0.85,1.12L0.77,1.14L0.74,1.18L0.71,1.26L0.74,1.40L0.63,1.28L0.60,1.27L0.55,1.28L0.52,1.32L0.49,1.48L0.53,1.71L0.53,1.73Z", "M1.59,1.39L1.40,1.15L1.34,1.12L1.35,1.16L1.38,1.22L1.37,1.23L1.28,1.12L1.17,1.04L1.11,1.04L1.08,1.07L1.05,1.12L1.04,1.20L0.98,1.06L0.89,0.97L0.86,0.96L0.83,0.98L0.80,1.06L0.69,0.89L0.56,0.78L0.43,0.70L0.25,0.70L0.17,0.79L0.15,0.87L0.08,0.67L-0.02,0.58L-0.12,0.54L-0.41,0.55L-0.59,0.66L-0.55,0.55L-0.57,0.52L-0.72,0.52L-0.95,0.60L-1.15,0.69L-1.13,0.64L-1.12,0.58L-1.17,0.51L-1.25,0.45L-1.37,0.39L-1.50,0.38L-1.45,0.34L-1.46,0.32L-1.51,0.31L-1.80,0.32L-1.72,0.29L-1.65,0.24L-1.63,0.20L-1.63,0.15L-1.68,0.09L-1.73,0.06L-1.92,0.03L-1.76,0.00L-1.73,-0.04L-1.73,-0.08L-1.77,-0.12L-1.85,-0.15L-2.09,-0.20L-1.98,-0.20L-1.84,-0.24L-1.82,-0.28L-1.87,-0.34L-1.96,-0.37L-2.07,-0.39L-1.91,-0.41L-1.88,-0.43L-1.91,-0.47L-1.97,-0.49L-2.23,-0.55L-2.20,-0.56L-2.16,-0.55L-1.97,-0.55L-1.88,-0.58L-1.88,-0.61L-1.92,-0.64L-2.07,-0.67L-2.05,-0.68L-1.92,-0.67L-1.83,-0.69L-1.80,-0.72L-1.81,-0.75L-1.85,-0.78L-2.01,-0.82L-1.98,-0.83L-1.83,-0.82L-1.71,-0.86L-1.69,-0.88L-1.71,-0.92L-1.84,-0.96L-1.71,-0.96L-1.62,-0.99L-1.60,-1.03L-1.64,-1.07L-1.75,-1.12L-1.49,-1.10L-1.43,-1.11L-1.43,-1.12L-1.49,-1.15L-1.48,-1.16L-1.40,-1.15L-1.25,-1.16L-1.17,-1.19L-1.15,-1.22L-1.15,-1.26L-1.18,-1.29L-1.17,-1.30L-1.10,-1.27L-0.92,-1.26L-0.87,-1.28L-0.85,-1.29L-0.87,-1.33L-0.85,-1.35L-0.73,-1.33L-0.58,-1.35L-0.52,-1.38L-0.47,-1.41L-0.45,-1.45L-0.45,-1.49L-0.40,-1.46L-0.34,-1.43L-0.26,-1.42L-0.22,-1.42L-0.16,-1.45L-0.15,-1.53L-0.12,-1.48L-0.05,-1.45L0.02,-1.46L0.06,-1.53L0.06,-1.61L0.09,-1.55L0.18,-1.49L0.26,-1.48L0.31,-1.49L0.34,-1.52L0.36,-1.58L0.38,-1.51L0.40,-1.49L0.44,-1.48L0.48,-1.50L0.51,-1.55L0.54,-1.64L0.54,-1.54L0.57,-1.46L0.60,-1.44L0.62,-1.45L0.65,-1.50L0.68,-1.39L0.71,-1.37L0.75,-1.36L0.82,-1.39L0.85,-1.43L0.84,-1.31L0.86,-1.26L0.89,-1.25L0.94,-1.31L0.94,-1.21L0.96,-1.18L0.99,-1.16L1.06,-1.18L1.12,-1.23L1.11,-1.14L1.13,-1.09L1.15,-1.06L1.21,-1.00L1.27,-0.96L1.35,-0.94L1.46,-0.96L1.42,-0.89L1.43,-0.86L1.45,-0.84L1.50,-0.82L1.62,-0.83L1.71,-0.87L1.66,-0.79L1.66,-0.75L1.68,-0.69L1.71,-0.65L1.81,-0.60L1.89,-0.59L2.00,-0.61L1.91,-0.55L1.89,-0.53L1.91,-0.50L1.95,-0.49L2.09,-0.48L2.24,-0.50L1.97,-0.41L1.94,-0.39L1.94,-0.37L2.05,-0.35L1.99,-0.34L1.89,-0.30L1.86,-0.27L1.83,-0.22L1.84,-0.17L1.89,-0.11L2.00,-0.06L1.74,-0.08L1.69,-0.06L1.69,-0.05L1.71,-0.02L1.78,0.02L1.63,0.02L1.59,0.06L1.57,0.11L1.58,0.18L1.59,0.22L1.66,0.30L1.65,0.31L1.58,0.28L1.54,0.28L1.51,0.32L1.50,0.40L1.51,0.45L1.56,0.56L1.59,0.60L1.58,0.60L1.52,0.56L1.50,0.57L1.49,0.61L1.51,0.68L1.65,0.88L1.64,0.89L1.60,0.85L1.53,0.82L1.50,0.83L1.49,0.85L1.47,0.90L1.49,1.02L1.56,1.14L1.54,1.15L1.47,1.07L1.46,1.08L1.45,1.10L1.46,1.14L1.52,1.27L1.60,1.38L1.59,1.39Z"];
+  const tDefs = SPLASH.map((d, i) => `<path id="spl${i}" d="${d}"/>`), tRows = [], badges = [];
+  res.lines.forEach((ln, ai) => {
+    tDefs.push(smile(ln.r, "ta" + ai));
+    const last = ai === res.lines.length - 1;
+    const n = ln.line.length;
+    // distribute leftover space between words (skip on the final short line)
+    const gap = (n > 1 && !last) ? ln.sp + (ln.L - ln.used) / (n - 1) : ln.sp;
+    let off = 0, out = "";
+    const style = c =>
+      c.cls === "yr"  ? ` font-weight="700" fill="${yrFill(c.col)}"` :
+      c.cls === "ti"  ? ' font-weight="600" fill="#F3E9FF"' : ' fill="#C9B3E8"';
+    for (const t of ln.line) {
+      let w = t.u * FS, tOff = off;
+      if (t.cls === "yr") {
+        w += 2 * BADGE_PAD;
+        const rd = t.u * FS / 2 + BADGE_PAD;                     // badge base radius
+        const phi = (Math.PI - T_MARGIN) - (off + w / 2) / ln.r; // badge centre angle
+        const rc = ln.r - 0.34 * FS;                             // optical centre of the digits
+        let h = (badges.length * 2654435761) >>> 0;              // hash -> irregular variety
+        h ^= h >>> 15; h = (h * 2246822519) >>> 0; h ^= h >>> 13;
+        const which = (h >>> 7) % SPLASH.length;                 // which splash
+        const tilt = ((h >>> 3) % 29) - 14;                      // small tilt, keeps digits covered
+        const sx = ((h >>> 8) & 1) ? -1 : 1, sy = ((h >>> 9) & 1) ? -1 : 1;  // random mirroring
+        badges.push(`<use href="#spl${which}" transform="translate(${(CX + rc * Math.cos(phi)).toFixed(2)} ${(CY + rc * Math.sin(phi)).toFixed(2)}) rotate(${tilt}) scale(${(rd * sx).toFixed(2)} ${(rd * sy).toFixed(2)})" fill="${t.col}"/>`);
+        tOff = off + BADGE_PAD;                                  // centre the digits on the badge
+      }
+      out += `<text font-size="${FS}"${style(t)}><textPath href="#ta${ai}" startOffset="${tOff.toFixed(2)}">${esc(t.t)}</textPath></text>`;
+      off += w + gap;
+    }
+    tRows.push(out);
+  });
+  s.push(`<defs>${tDefs.join("")}</defs>`);
+  s.push(`<g>${badges.join("")}</g>`);
+  s.push(tRows.join("\n"));
+  s.push(`<!-- auto-fit: FS=${FS}pt, SUM_MAX=${SUM_MAX} chars, arcs=${res.lines.length}, unplaced tokens=${res.total - res.placed} -->`);
+
+  // merged web poster: no cut guides; the semicircles butt together at the shared baseline
+
+  s.push(`</svg>`);
+  return s.join("\n");
+}
+
+
+
+/* ---------------- interactivity: hover cards, pin on tap/click, source links ---------------- */
+function attachTimelineInteractivity(root) {
+  const dots = root.querySelectorAll("circle.ev");
+  root.querySelectorAll("g.lg").forEach(lg => {
+    const cat = lg.getAttribute("data-cat");
+    lg.addEventListener("mouseenter", () => dots.forEach(d =>
+      d.setAttribute("opacity", d.getAttribute("data-cat") === cat ? "1" : "0.12")));
+    lg.addEventListener("mouseleave", () => dots.forEach(d => d.setAttribute("opacity", "1")));
+  });
+
+  const tip = document.createElement("div");
+  tip.id = "tip";
+  tip.style.cssText =
+    "position:fixed;z-index:10;max-width:320px;pointer-events:none;display:none;" +
+    "background:#1D0B33;color:#F3E9FF;padding:10px 12px;border-radius:6px;border:1px solid #55337E;" +
+    "font:12.5px/1.45 'Barlow',system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45)";
+  document.body.appendChild(tip);
+  let pinned = null;
+
+  const place = (cx, cy) => {
+    const pad = 14, th = tip.offsetHeight || 80;
+    let x = Math.min(cx + pad, window.innerWidth - 340);
+    let y = cy + pad;
+    if (y + th > window.innerHeight - 8) y = cy - pad - th;   // flip above near the bottom
+    if (y < 8) y = 8;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  };
+  const contentOf = d => {
+    const link = d.getAttribute("data-link");
+    return `<strong>${d._head}</strong><br><span style="opacity:.75">${d._meta}</span>` +
+      (d._body ? `<div style="margin-top:6px;opacity:.9">${d._body}</div>` : "") +
+      (link ? `<div style="margin-top:8px"><a href="${link}" target="_blank" rel="noopener">Source &#8599;</a></div>` : "");
+  };
+  const unpin = () => {
+    pinned = null;
+    tip.style.display = "none";
+    tip.style.pointerEvents = "none";
+  };
+
+  dots.forEach(d => {
+    const t = d.querySelector("title");
+    const [head, meta, , ...rest] = (t ? t.textContent : "").split("\n");
+    if (t) t.remove();
+    d._head = head; d._meta = meta; d._body = rest.join(" ");
+
+    d.addEventListener("mouseenter", () => {
+      if (pinned) return;
+      tip.innerHTML = contentOf(d);
+      tip.style.display = "block";
+      d.setAttribute("r", 8);
+    });
+    d.addEventListener("mousemove", ev => { if (!pinned) place(ev.clientX, ev.clientY); });
+    d.addEventListener("mouseleave", () => {
+      d.setAttribute("r", 5.4);
+      if (!pinned) tip.style.display = "none";
+    });
+    // tap / click pins the card so the source link can be followed (touch friendly)
+    d.addEventListener("click", ev => {
+      ev.stopPropagation();
+      pinned = d;
+      tip.innerHTML = `<span class="close" title="close">&#10005;</span>` + contentOf(d);
+      tip.style.display = "block";
+      tip.style.pointerEvents = "auto";
+      tip.querySelector(".close").addEventListener("click", unpin);
+      place(ev.clientX, ev.clientY);
+    });
+  });
+  tip.addEventListener("click", ev => ev.stopPropagation());
+  document.addEventListener("click", unpin);
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") unpin(); });
+}
+
+/* ---------------- build both halves (lower waits for the real font) ---------------- */
+const upper = document.getElementById("upper");
+upper.innerHTML = timelineSVG(events, THEME);
+attachTimelineInteractivity(upper);
+
+const lower = document.getElementById("lower");
+const buildLower = () => { lower.innerHTML = lowerHalfSVG(events); };
+if (document.fonts && document.fonts.ready) {
+  Promise.all([
+    document.fonts.load("400 10px Barlow"),
+    document.fonts.load("600 10px Barlow"),
+    document.fonts.load("700 10px Barlow")
+  ]).then(() => document.fonts.ready).then(buildLower).catch(buildLower);
+} else buildLower();
+</script>
+</body>
+</html>
